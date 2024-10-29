@@ -1,8 +1,11 @@
 """Forms for accounts app."""
 
+from django import forms
 from django.contrib.auth.forms import UserChangeForm, UserCreationForm
 
 from users.models import CustomUser
+
+from .models import Profile
 
 
 class CustomUserCreationForm(UserCreationForm):
@@ -23,3 +26,11 @@ class CustomUserChangeForm(UserChangeForm):
 
         model = CustomUser
         fields = ("first_name", "last_name", "email")
+
+
+class ProfileForm(forms.ModelForm):
+    """Form for creating and updating Profile objects."""
+
+    class Meta:  # noqa: D106
+        model = Profile
+        fields = ["profile_name"]
