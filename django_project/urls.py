@@ -95,6 +95,7 @@ urlpatterns += [
         ),
         name="password_reset_complete",
     ),
+    path("", include("symptom_tracker.urls")),
 ]
 
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
