@@ -21,6 +21,8 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
+
+# from django.urls import include, path
 from django.urls import include, path
 from django.views.generic import TemplateView
 
@@ -42,8 +44,9 @@ urlpatterns = [
         TemplateView.as_view(template_name="about.html"),
         name="about",
     ),
-    path("accounts/", include("users.urls")),
-    path("accounts/", include("user_profile.urls")),
+    path("accounts/", include("users.urls", namespace="users")),  # include
+    # path("accounts/", include("user_profile.urls")),
+    path("profile/", include("user_profile.urls")),  # user_profile app URLS if needed
 ]
 
 urlpatterns += [
@@ -102,3 +105,7 @@ urlpatterns += [
 
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+# from django.urls import get_resolver
+
+# print(get_resolver().url_patterns)
