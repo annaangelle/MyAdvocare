@@ -48,5 +48,5 @@ class Profile(models.Model):
     user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name="profiles")
     profile_name = models.CharField(max_length=100)
 
-    def __str__(self):
+    def __str__(self):  # noqa: D105
         return f"{self.user.email} - {self.profile_name}"

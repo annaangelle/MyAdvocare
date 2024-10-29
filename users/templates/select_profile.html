@@ -1,0 +1,11 @@
+<!-- select_profile.html -->
+<h2>Select a Profile</h2>
+<ul>
+    {% for profile in profiles %}
+        <li>
+            <a href="{% url 'users:use_profile' profile.id %}">{{ profile.profile_name }}</a>
+        </li>
+    {% empty %}
+        <li>No profiles found.</li>
+    {% endfor %}
+</ul>
