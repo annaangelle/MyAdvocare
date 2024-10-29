@@ -1,0 +1,230 @@
+[33mcommit aeff2bd3d8c4e130a6c5e50d0d1958d422a64b4a[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32m9-implement-medication-model[m[33m)[m
+Author: Anna Angelle <c00482242@louisiana.du>
+Date:   Mon Oct 28 20:49:32 2024 -0500
+
+    Save work before merging main into medication-model
+
+[33mcommit 35c954d6ba0ae281166d8626e1242c63200a15ba[m[33m ([m[1;31morigin/9-implement-medication-model[m[33m, [m[1;31morigin/8-implement-symptom-model[m[33m)[m
+Merge: 1e87c95 8f901f7
+Author: Zoe Dominguez <c00518002@louisiana.edu>
+Date:   Mon Oct 21 23:48:18 2024 +0000
+
+    Merge branch '5-add-wireframes-page' into 'main'
+    
+    Added Wireframe tab and page with wireframe images
+    
+    Closes #5
+    
+    See merge request ull-gitlab/fa24-team-projects/fa24-team-01/my-advocare!5
+
+[33mcommit 8f901f745a9c9368e9f6bba875e0268fe5c3415e[m[33m ([m[1;31morigin/5-add-wireframes-page[m[33m)[m
+Author: zdominguez43 <C00518002@louisiana.edu>
+Date:   Mon Oct 21 18:45:10 2024 -0500
+
+    Added Wireframe tab and page with wireframe images
+
+[33mcommit 1e87c954b81a42031d8343f4538dcf4a3a7f82bc[m
+Merge: af08efa 0ad0f88
+Author: Zoe Dominguez <c00518002@louisiana.edu>
+Date:   Mon Oct 21 23:38:19 2024 +0000
+
+    Merge branch '4-update-team-page' into 'main'
+    
+    Updated About Team page by adding carousel code and customizing it to fit the team
+    
+    Closes #4
+    
+    See merge request ull-gitlab/fa24-team-projects/fa24-team-01/my-advocare!4
+
+[33mcommit 0ad0f88d4077299cfdcad9017bf3b90415158780[m[33m ([m[1;31morigin/4-update-team-page[m[33m, [m[1;32m4-update-team-page[m[33m)[m
+Author: Anna Angelle <c00482242@louisiana.du>
+Date:   Mon Oct 21 13:35:23 2024 -0500
+
+    Updated Meet Our Team page by adding carousel code and customizing it to fit the team
+
+[33mcommit af08efaeee102e7fc3079a6604fbc26a24f5cd4c[m
+Merge: 9119f7a 47b1c05
+Author: Zoe Dominguez <c00518002@louisiana.edu>
+Date:   Mon Oct 21 03:05:00 2024 +0000
+
+    Merge branch '2-update-about-page-2' into 'main'
+    
+    updated about page
+    
+    Closes #2
+    
+    See merge request ull-gitlab/fa24-team-projects/fa24-team-01/my-advocare!3
+
+[33mcommit 47b1c05ead066e40f528ef888004304291f77fae[m[33m ([m[1;31morigin/2-update-about-page-2[m[33m)[m
+Author: Abigail Bourgeois <abigail.bourgeois@yahoo.com>
+Date:   Sun Oct 20 21:51:36 2024 -0500
+
+    updated about page
+
+[33mcommit 9119f7a7a7f7be59eb389b9c6da60e5138e17f16[m
+Merge: 83350a4 5448500
+Author: Zoe Dominguez <c00518002@louisiana.edu>
+Date:   Mon Oct 21 00:35:51 2024 +0000
+
+    Merge branch '3-update-home-page' into 'main'
+    
+    Updated Home page with product name, slogan, and product description for issue 3-update-home-page
+    
+    Closes #3
+    
+    See merge request ull-gitlab/fa24-team-projects/fa24-team-01/my-advocare!2
+
+[33mcommit 83350a4bec08fc12be96cc32a8db747a83c31081[m
+Merge: 993034f 054cf1e
+Author: Zoe Dominguez <c00518002@louisiana.edu>
+Date:   Mon Oct 21 00:35:39 2024 +0000
+
+    Merge branch '1-change-the-product-name-and-logo' into 'main'
+    
+    Update logo and product name
+    
+    Closes #1
+    
+    See merge request ull-gitlab/fa24-team-projects/fa24-team-01/my-advocare!1
+
+[33mcommit 544850005c457fb518117c1239b9394bd355c6a1[m[33m ([m[1;31morigin/3-update-home-page[m[33m)[m
+Author: Madeline Aymond <C00435312@louisiana.edu>
+Date:   Sun Oct 20 18:26:24 2024 -0500
+
+    Updated Home page with product name, slogan, and product description for issue 3-update-home-page
+
+[33mcommit 054cf1e8c6676d9ff186f927a097946a8c27c8f2[m[33m ([m[1;31morigin/1-change-the-product-name-and-logo[m[33m, [m[1;32m1-change-the-product-name-and-logo[m[33m)[m
+Author: Anna Angelle <c00482242@louisiana.du>
+Date:   Sun Oct 20 13:14:55 2024 -0500
+
+    Updated logo and changed product name
+
+[33mcommit 993034f28d2cb98d7c7fd6798f1f186bd4bdd811[m[33m ([m[1;31morigin/Use-htmx-for-home-page[m[33m, [m[1;31morigin/2-update-about-page[m[33m)[m
+Merge: bafc7d7 1e16902
+Author: Seshagiri Narasimha <seshagiri.narasimha1@louisiana.edu>
+Date:   Mon Apr 8 20:39:22 2024 +0000
+
+    Merge branch '21-logoutview-is-deprecated-in-newer-versions-of-django' into 'main'
+    
+    Adding logout form to the navbar
+    
+    Closes #21
+    
+    See merge request ull-gitlab/cmps-453-projects/django-project-template!44
+
+[33mcommit 1e1690228f8adae39eea71000d0ee88c8cb5914c[m
+Author: Seshagiri Narasimha <seshagiri.narasimha1@louisiana.edu>
+Date:   Mon Apr 8 15:39:03 2024 -0500
+
+    Adding logout form to the navbar
+
+[33mcommit bafc7d729239c49b7b7a5c3f3eb1ffad4d2835e9[m
+Merge: 0c6dcd8 97998b4
+Author: Seshagiri Narasimha <seshagiri.narasimha1@louisiana.edu>
+Date:   Fri Apr 5 13:43:56 2024 +0000
+
+    Merge branch '20-update-the-recommended-extensions' into 'main'
+    
+    Removing loading test data from the build script
+    
+    See merge request ull-gitlab/cmps-453-projects/django-project-template!43
+
+[33mcommit 97998b4cc2c8dd961e244b061276835077737fb6[m
+Author: Seshagiri Narasimha <seshagiri.narasimha1@louisiana.edu>
+Date:   Fri Apr 5 08:43:36 2024 -0500
+
+    Removing loading test data from the build script
+
+[33mcommit 0c6dcd83bd4314546a8c1e01ea782c5c1ea8f80e[m
+Merge: 98fedf2 c0481b5
+Author: Seshagiri Narasimha <seshagiri.narasimha1@louisiana.edu>
+Date:   Fri Mar 15 01:19:46 2024 +0000
+
+    Merge branch '20-update-the-recommended-extensions' into 'main'
+    
+    Resolve "Update the recommended extensions"
+    
+    Closes #20
+    
+    See merge request ull-gitlab/cmps-453-projects/django-project-template!42
+
+[33mcommit c0481b525991d60f5e7bbba0ecf357c31d969c6f[m
+Author: Seshagiri Narasimha <seshagiri.narasimha1@louisiana.edu>
+Date:   Thu Mar 14 20:19:23 2024 -0500
+
+    Removing some of the large fontawesome-related static files
+
+[33mcommit a9812403d06534874919192618e7aac13a1055c8[m
+Author: Seshagiri Narasimha <seshagiri.narasimha1@louisiana.edu>
+Date:   Thu Mar 14 20:19:03 2024 -0500
+
+    Split the deploy requirements out of the normal development requirements
+
+[33mcommit 98fedf2412afd83f6e40a0f2fc03f0b9acff8d72[m
+Merge: 396c2e4 88adae5
+Author: Seshagiri Narasimha <seshagiri.narasimha1@louisiana.edu>
+Date:   Fri Mar 15 00:36:57 2024 +0000
+
+    Merge branch '20-update-the-recommended-extensions' into 'main'
+    
+    Removing cypress e2e job from the pipeline
+    
+    Closes #20
+    
+    See merge request ull-gitlab/cmps-453-projects/django-project-template!41
+
+[33mcommit 88adae5bc258ba559d2bc28535086f3a62ccec8f[m
+Author: Seshagiri Narasimha <seshagiri.narasimha1@louisiana.edu>
+Date:   Thu Mar 14 19:29:40 2024 -0500
+
+    Removing cypress e2e job from the pipeline
+
+[33mcommit 396c2e418d9689c11f86a06be149607998ee890f[m
+Merge: 44938f6 cdf22e1
+Author: Seshagiri Narasimha <seshagiri.narasimha1@louisiana.edu>
+Date:   Thu Mar 7 00:56:53 2024 +0000
+
+    Merge branch '20-update-the-recommended-extensions' into 'main'
+    
+    Adding new migration files
+    
+    Closes #20
+    
+    See merge request ull-gitlab/cmps-453-projects/django-project-template!40
+
+[33mcommit cdf22e1824e29b26d868a3d275c0d1f4ebca7ff5[m
+Author: Seshagiri Narasimha <seshagiri.narasimha1@louisiana.edu>
+Date:   Wed Mar 6 18:50:43 2024 -0600
+
+    Adding new migration files
+
+[33mcommit 44938f6730adf96296c2e75f8a59401906912389[m
+Merge: fdd9e45 3a238b1
+Author: Seshagiri Narasimha <seshagiri.narasimha1@louisiana.edu>
+Date:   Wed Mar 6 23:25:17 2024 +0000
+
+    Merge branch '20-update-the-recommended-extensions' into 'main'
+    
+    Replacing black formatter and isort VSCode extension with the RUFF extension
+    
+    Closes #20
+    
+    See merge request ull-gitlab/cmps-453-projects/django-project-template!39
+
+[33mcommit 3a238b1e082a2f927be1d07c1df0d73351eef022[m
+Author: Seshagiri Narasimha <seshagiri.narasimha1@louisiana.edu>
+Date:   Wed Mar 6 17:17:58 2024 -0600
+
+    Replacing black formatter and isort VSCode extension with the RUFF extension
+
+[33mcommit fdd9e45885a96db54a661d7a6fbc8b97c554a852[m
+Merge: 197ba05 f9aae24
+Author: Seshagiri Narasimha <seshagiri.narasimha1@louisiana.edu>
+Date:   Wed Feb 28 02:16:36 2024 +0000
+
+    Merge branch '19-introduce-user-profile-app-and-model' into 'main'
+    
+    Resolve "Introduce user profile app and model"
+    
+    Closes #19
+   
