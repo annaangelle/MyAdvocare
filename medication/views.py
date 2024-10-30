@@ -8,7 +8,8 @@ from django.views.generic import CreateView
 from users.forms import CustomUserCreationForm
 from users.models import CustomUser
 
-from .models import Medication, Profile
+from .models import Medication
+from users.models import Profile
 
 # Create your views here.
 @login_required(login_url="users:signup")

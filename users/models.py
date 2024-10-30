@@ -34,11 +34,21 @@ class CustomUser(AbstractUser):
     def __str__(self) -> str:
         """Get the string representation of the object.
 
-        Returns:
+        Returns
         -------
         str
             The unique identifier of the model, `email`.
 
         """
         return self.email
+
+
+class Profile(models.Model):
+    """A profile model linked to CustomUser."""
+
+    user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name="profiles")
+    profile_name = models.CharField(max_length=100)
+
+    def __str__(self):  # noqa: D105
+        return f"{self.user.email} - {self.profile_name}"
 

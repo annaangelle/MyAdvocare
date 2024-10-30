@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     # local apps
     "users.apps.UsersConfig",
     "user_profile.apps.UserProfileConfig",
+    "symptom_tracker.apps.SymptomTrackerConfig",
     "medication.apps.MedicationConfig",
 ]
 
