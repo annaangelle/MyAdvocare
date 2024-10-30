@@ -54,6 +54,9 @@ urlpatterns = [
 
 urlpatterns += [
     path(
+        '', include ('medication.urls'),
+    ),
+    path(
         "accounts/password_change/",
         auth_views.PasswordChangeView.as_view(template_name="registration/password_change.html"),
         name="password_change",

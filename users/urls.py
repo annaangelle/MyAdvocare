@@ -9,5 +9,5 @@ app_name = "users"
 
 urlpatterns = [
     path("signup/", users_views.SignUpView.as_view(), name="signup"),
-    path('medications/', views.medicationlist, name='medicationlist'),
+    #path('medications/', views.medicationlist, name='medicationlist'),
 ]

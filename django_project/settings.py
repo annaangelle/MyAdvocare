@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     # local apps
     "users.apps.UsersConfig",
     "user_profile.apps.UserProfileConfig",
+    "medication.apps.MedicationConfig",
 ]
 
 MIDDLEWARE = [
