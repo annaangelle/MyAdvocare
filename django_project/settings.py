@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     "users.apps.UsersConfig",
     "user_profile.apps.UserProfileConfig",
     "symptom_tracker.apps.SymptomTrackerConfig",
+    "medication.apps.MedicationConfig",
 ]
 
 MIDDLEWARE = [
