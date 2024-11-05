@@ -1,11 +1,19 @@
-<!-- select_profile.html -->
-<h2>Select a Profile</h2>
-<ul>
-    {% for profile in profiles %}
-        <li>
-            <a href="{% url 'users:use_profile' profile.id %}">{{ profile.profile_name }}</a>
-        </li>
-    {% empty %}
-        <li>No profiles found.</li>
-    {% endfor %}
-</ul>
+<!-- templates/users/select_profile.html -->
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Select Profile</title>
+    </head>
+    <body>
+        <form method="POST">
+            {% csrf_token %}
+            <select name="profile_id">
+                {% for profile in profiles %}
+                    <option value="{{ profile.id }}">{{ profile.name }}</option>
+                    <!-- Adjust according to your Profile fields -->
+                {% endfor %}
+            </select>
+            <button type="submit">Select</button>
+        </form>
+    </body>
+</html>

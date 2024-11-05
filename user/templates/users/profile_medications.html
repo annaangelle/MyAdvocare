@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Profile</title>
+</head>
+<body>
+    <h1>Select a Profile</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% for profile in profiles %}
+            <input type="radio" name="profile_id" value="{{ profile.id }}">{{ profile.name }}<br>
+        {% endfor %}
+        <button type="submit">Select Profile</button>
+    </form>
+</body>
+</html>

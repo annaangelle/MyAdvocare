@@ -1,0 +1,16 @@
+<html>
+<head>
+    <title>Medication Detail</title>
+</head>
+<body>
+    <h1>Medication Detail</h1>
+    <p>Name: {{ medication.name }}</p>
+    <p>Dosage: {{ medication.dosage }}</p>
+    <p>Date Taken: {{ medication.date_taken }}</p>
+    <p>Time Taken: {{ medication.time_taken }}</p>
+
+    <a href="{% url 'medication:medication-update' profile_id=medication.profile.id pk=medication.id %}">Update</a>
+    <a href="{% url 'medication:medication-delete' profile_id=medication.profile.id pk=medication.id %}">Delete</a>
+    <a href="{% url 'medication:medication-list' profile_id=medication.profile.id %}">Back to List</a>
+</body>
+</html>
