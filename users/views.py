@@ -2,16 +2,13 @@
 
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
-from django.contrib.auth.decorators import login_required
-from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
-from django.views.generic import CreateView
+from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
 from users.forms import CustomUserCreationForm, ProfileForm
 from users.models import CustomUser, Profile
 
 # from .models import CustomUser, Profile
-
 
 
 class SignUpView(CreateView):
@@ -51,9 +48,60 @@ def create_profile(request):
             profile = form.save(commit=False)
             profile.user = request.user  # Assign the profile to the logged-in user
             profile.save()
-            return redirect("users:select_profile")  # Redirect to profile selection page
+            return redirect("users:profile_list")
+            # return redirect("users:select_profile")  # Redirect to profile selection page
     else:
         form = ProfileForm()
     return render(request, "create_profile.html", {"form": form})
 
 
+class ProfileCreateView(CreateView):
+    """Create a new profile for the logged-in user."""
+
+    model = Profile
+    form_class = ProfileForm
+    template_name = "generic_create_update_form.html"
+    success_url = reverse_lazy("users:profile_list")
+    extra_context = {"title_text": "Create Profile", "button_text": "Create"}
+
+    def form_valid(self, form):
+        """Set the user for the profile to the currently logged-in user."""
+        form.instance.user = self.request.user
+        return super().form_valid(form)
+
+
+class ProfileListView(ListView):
+    """List all profiles for the logged-in user."""
+
+    model = Profile
+    template_name = "profile_list.html"
+    context_object_name = "profiles"
+
+    def get_queryset(self):  # noqa: D102
+        return Profile.objects.filter(user=self.request.user)
+
+
+class ProfileDetailView(DetailView):
+    """Display details of a specific profile."""
+
+    model = Profile
+    template_name = "profile_detail.html"
+    context_object_name = "profile"
+
+
+class ProfileUpdateView(UpdateView):
+    """Update an existing profile."""
+
+    model = Profile
+    form_class = ProfileForm
+    template_name = "generic_create_update_form.html"
+    success_url = reverse_lazy("users:profile_list")
+    extra_context = {"title_text": "Update Profile", "button_text": "Save Changes"}
+
+
+class ProfileDeleteView(DeleteView):
+    """Delete an existing profile."""
+
+    model = Profile
+    template_name = "profile_confirm_delete.html"
+    success_url = reverse_lazy("users:profile_list")

@@ -58,7 +58,8 @@ urlpatterns = [
 
 urlpatterns += [
     path(
-        '', include ('medication.urls'),
+        "",
+        include("medication.urls"),
     ),
     path(
         "accounts/password_change/",
