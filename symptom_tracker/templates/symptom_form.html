@@ -1,0 +1,14 @@
+{% block body %}
+    <h1>
+        {% if form.instance.pk %}
+            Update Symptom
+        {% else %}
+            Create Symptom
+        {% endif %}
+    </h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+{% endblock body %}
