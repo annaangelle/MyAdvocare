@@ -1,0 +1,9 @@
+{% block body %}
+    <h1>Confirm Deletion</h1>
+    <p>Are you sure you want to delete "{{ symptom.symptom_type }}"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirm</button>
+    </form>
+    <a href="{% url 'symptom_tracker:symptom-list' %}">Cancel</a>
+{% endblock body %}
