@@ -28,11 +28,7 @@ from django.views.generic import TemplateView
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-<<<<<<< Updated upstream
-    path('', include('users.urls')),
-=======
     path("", include("users.urls")),
->>>>>>> Stashed changes
     path("", TemplateView.as_view(template_name="home.html"), name="home"),
     path(
         "team/",
@@ -65,7 +61,8 @@ urlpatterns += [
     #    include("medication.urls"),
     # ),
     path(
-        '', include ('medication.urls'),
+        "",
+        include("medication.urls"),
     ),
     path(
         "accounts/password_change/",
