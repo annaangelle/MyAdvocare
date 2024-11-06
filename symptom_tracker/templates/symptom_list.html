@@ -1,0 +1,11 @@
+{% block body %}
+    <h1>Symptom List</h1>
+    <ul>
+        {% for symptom in object_list %}
+            <li>
+                <a href="{% url 'symptom_tracker:symptom-detail' symptom.pk %}">{{ symptom.symptom_type }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'symptom_tracker:create-symptom' %}">Add New Symptom</a>
+{% endblock body %}

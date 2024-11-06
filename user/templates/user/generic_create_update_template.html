@@ -1,0 +1,7 @@
+<h1>{% if action == 'create' %}Create User{% elif action == 'update' %}Update User{% endif %}</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+<a href="{% url 'user_list' %}">Back to User List</a>
