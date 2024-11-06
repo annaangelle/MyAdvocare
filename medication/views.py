@@ -128,12 +128,6 @@ class MedicationDeleteView(LoginRequiredMixin, DeleteView):
         return Medication.objects.filter(profile__user=self.request.user)
 
 from django.views.generic import TemplateView
+from user.models import User
 
-class DashboardView(TemplateView):
-    template_name = 'medication/dashboard.html'  # Adjust path if needed
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        profile_id = self.kwargs['profile_id']
-        context['profile'] = get_object_or_404(Profile, id=profile_id)
-        return context

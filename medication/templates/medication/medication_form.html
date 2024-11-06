@@ -9,8 +9,8 @@
         {{ form.as_p }}  <!-- Renders the form fields -->
         <button type="submit">Submit</button>
     </form>
-    <a href="{% url 'medication:medication-list' profile_id=profile.id %}">Back to List
-        
+    <a href="{% url 'medication:medication-list' profile_id=profile_id %}">Back to List</a>
+
     </a>
 </html>
 

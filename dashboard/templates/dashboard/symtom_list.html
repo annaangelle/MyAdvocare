@@ -1,0 +1,7 @@
+<ul>
+    {% for symptom in object_list %}
+    <li>
+        <a href="{% url 'dashboard:symptom-detail' user_id=user.id profile_id=symptom.profile.id pk=symptom.pk %}">{{ symptom.symptom_type }}</a>
+    </li>
+    {% endfor %}
+</ul>

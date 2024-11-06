@@ -27,35 +27,27 @@ from django.views.generic import TemplateView
 
 
 urlpatterns = [
+    # Admin URL
     path("admin/", admin.site.urls),
-    path('', include('user.urls')),
 
+    # Including app URLs
+    #path('', include('users.urls', namespace='users')),  # Main path for user URLs
+
+    # Medication app URLs
     path('', include('medication.urls')),
+    path('', include('symptom_tracker.urls')),
     path('', include('users.urls')),
+    path('', include('dashboard.urls')),
+
+    # Other static pages
     path("", TemplateView.as_view(template_name="home.html"), name="home"),
-    path(
-        "team/",
-        TemplateView.as_view(template_name="team.html"),
-        name="team",
-    ),
-    path(
-        "wireframes/",
-        TemplateView.as_view(template_name="wireframes.html"),
-        name="wireframes",
-    ),
-    path(
-        "medications/",
-        TemplateView.as_view(template_name="medications.html"),
-        name="medication",
-    ),
-    path(
-        "about/",
-        TemplateView.as_view(template_name="about.html"),
-        name="about",
-    ),
-    path("", include("users.urls", namespace="users")),  # include
-    # path("accounts/", include("user_profile.urls")),
-    path("profile/", include("user_profile.urls")),  # user_profile app URLS if needed
+    path("team/", TemplateView.as_view(template_name="team.html"), name="team"),
+    path("wireframes/", TemplateView.as_view(template_name="wireframes.html"), name="wireframes"),
+    path("", TemplateView.as_view(template_name="medications.html"), name="medication"),
+    path("about/", TemplateView.as_view(template_name="about.html"), name="about"),
+
+    # User profile app URLs if needed
+    path("profile/", include("user_profile.urls")),
 ]
 
 urlpatterns += [
@@ -68,7 +60,10 @@ urlpatterns += [
         include("medication.urls"),
     ),
     path(
-        "",
+        "user/",
+        include("dashboard.urls"),
+    ),
+    path("",
         include("users.urls"),
     ),
     path(

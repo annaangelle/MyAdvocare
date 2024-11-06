@@ -1,7 +1,14 @@
 from django.urls import reverse_lazy, reverse
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
-
+from django.views.generic import TemplateView
+from django.shortcuts import get_object_or_404, render
+from user.models import User
+from users.models import Profile
 from .models import Symptom
+from django.shortcuts import get_object_or_404
+from django.views.generic import ListView
+from .models import Symptom
+from django.views.generic import ListView
 
 
 # Create your views here.
@@ -20,15 +27,25 @@ class CreateSymptomView(CreateView):
         return reverse_lazy("symptom_tracker:symptom-list", kwargs={"profile_id": self.kwargs["profile_id"]})
 
 
+
 class ListSymptomView(ListView):
     model = Symptom
-    template_name = "symptom_list.html"
+    template_name = 'symptom_list.html'
+    context_object_name = 'symptoms'
+
+    def get_queryset(self):
+        user_id = self.kwargs['user_id']
+        profile_id = self.kwargs['profile_id']
+        profile = get_object_or_404(Profile, id=profile_id, user_id=user_id)
+        return Symptom.objects.filter(profile=profile)
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        # Retrieve profile_id from the URL kwargs and pass it to the context
-        context["profile_id"] = self.kwargs.get("profile_id")
+        # Make sure the profile is available in the context
+        profile_id = self.kwargs['profile_id']
+        profile = get_object_or_404(Profile, id=profile_id)
+        context['profile'] = profile
         return context
-
 
 class DetailSymptomView(DetailView):
     model = Symptom
@@ -52,9 +69,13 @@ class DeleteSymptomView(DeleteView):
         # Redirect to the symptom list for the specific profile
         return reverse('symptom_tracker:symptom-list', kwargs={'profile_id': self.object.profile.id})# symptom/views.py
 
-from django.views.generic import ListView
 
 class SymptomListView(ListView):
-    # Placeholder class for the Symptom List View
-    template_name = 'symptom/symptom_list.html'  # Specify the template (if applicable)
-    # Optionally, you can define model, context_object_name, etc., later when it's implemented
+    model = Symptom
+    template_name = 'symptom_list.html'
+
+    def get_queryset(self):
+        user_id = self.kwargs['user_id']
+        profile_id = self.kwargs['profile_id']
+        return Symptom.objects.filter(profile__id=profile_id)
+
