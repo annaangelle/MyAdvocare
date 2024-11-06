@@ -5,5 +5,5 @@
         {% csrf_token %}
         <button type="submit">Confirm</button>
     </form>
-    <a href="{% url 'symptom_tracker:symptom-list' %}">Cancel</a>
+    <a href="{% url 'symptom_tracker:symptom-list' profile_id=symptom.profile.id %}">Cancel</a>
 {% endblock body %}

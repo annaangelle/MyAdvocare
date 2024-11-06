@@ -58,6 +58,7 @@ def create_profile(request):
     return render(request, "create_profile.html", {"form": form})
 
 
+# views.py
 class ProfileCreateView(CreateView):
     """Create a new profile for the logged-in user."""
 
@@ -69,10 +70,11 @@ class ProfileCreateView(CreateView):
 
     def form_valid(self, form):
         """Set the user for the profile to the currently logged-in user."""
-        form.instance.user = self.request.user
+        form.instance.user = self.request.user  # This links the profile to the logged-in user (CustomUser)
         return super().form_valid(form)
 
 
+# views.py
 class ProfileListView(ListView):
     """List all profiles for the logged-in user."""
 
@@ -80,7 +82,7 @@ class ProfileListView(ListView):
     template_name = "profile_list.html"
     context_object_name = "profiles"
 
-    def get_queryset(self):  # noqa: D102
+    def get_queryset(self):  # Ensure only the current user's profiles are shown
         return Profile.objects.filter(user=self.request.user)
 
 
@@ -108,20 +110,5 @@ class ProfileDeleteView(DeleteView):
     model = Profile
     template_name = "profile_confirm_delete.html"
     success_url = reverse_lazy("users:profile_list")
-from django.views.generic import DetailView
-from .models import Profile  # Ensure you have the correct import for your Profile model
-from django.urls import reverse_lazy
 
-class ProfileDetailView(DetailView):
-    model = Profile
-    template_name = 'users/profile_detail.html'  # Adjust the path as necessary
-    context_object_name = 'profile'
 
-    def get_queryset(self):
-        # Override to filter by the logged-in user
-        return Profile.objects.filter(user=self.request.user)
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        # Any additional context you want to add can be done here
-        return context

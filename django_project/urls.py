@@ -28,7 +28,7 @@ from django.views.generic import TemplateView
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path('user/', include('user.urls')),
+    path('', include('user.urls')),
 
     path('', include('medication.urls')),
     path('', include('users.urls')),
@@ -53,7 +53,7 @@ urlpatterns = [
         TemplateView.as_view(template_name="about.html"),
         name="about",
     ),
-    path("accounts/", include("users.urls", namespace="users")),  # include
+    path("", include("users.urls", namespace="users")),  # include
     # path("accounts/", include("user_profile.urls")),
     path("profile/", include("user_profile.urls")),  # user_profile app URLS if needed
 ]
@@ -66,6 +66,10 @@ urlpatterns += [
     path(
         "",
         include("medication.urls"),
+    ),
+    path(
+        "",
+        include("users.urls"),
     ),
     path(
         "accounts/password_change/",
@@ -115,7 +119,8 @@ urlpatterns += [
         ),
         name="password_reset_complete",
     ),
-    path("symptoms/", include("symptom_tracker.urls")),
+    path("", include("user.urls")),
+    path("", include("symptom_tracker.urls")),
 ]
 
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

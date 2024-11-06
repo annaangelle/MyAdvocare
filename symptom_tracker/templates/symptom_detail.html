@@ -2,7 +2,9 @@
     <h1>{{ symptom.symptom_type }}</h1>
     <p>Severity: {{ symptom.symptom_severity }}</p>
     <p>Notes: {{ symptom.notes }}</p>
-    <a href="{% url 'symptom_tracker:update-symptom' symptom.pk %}">Edit</a>
-    <a href="{% url 'symptom_tracker:delete-symptom' symptom.pk %}">Delete</a>
-    <a href="{% url 'symptom_tracker:symptom-list' %}">Back to List</a>
+
+    <a href="{% url 'symptom_tracker:delete-symptom' profile_id=symptom.profile.id pk=symptom.pk %}">Delete</a>
+    <a href="{% url 'symptom_tracker:update-symptom' profile_id=symptom.profile.id pk=symptom.pk %}">Edit</a>
+    <a href="{% url 'symptom_tracker:symptom-list' profile_id=symptom.profile.id %}">Back to List</a>
+
 {% endblock body %}

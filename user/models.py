@@ -9,7 +9,7 @@ class User(models.Model):
     email = models.EmailField(max_length=254)
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50)
-    date_of_birth = models.DateField()
+    date_of_birth = models.DateField(null=True, blank=True)
     password = models.CharField(max_length=128)
 
     def set_password(self, raw_password):
