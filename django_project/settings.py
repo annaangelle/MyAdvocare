@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     # local apps
     "users.apps.UsersConfig",
     "user_profile.apps.UserProfileConfig",
+    "user.apps.UserConfig",
     "symptom_tracker.apps.SymptomTrackerConfig",
     "medication.apps.MedicationConfig",
 ]
@@ -67,7 +68,7 @@ ROOT_URLCONF = "django_project.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "users" / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
