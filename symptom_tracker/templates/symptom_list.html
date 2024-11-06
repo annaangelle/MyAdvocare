@@ -3,9 +3,11 @@
     <ul>
         {% for symptom in object_list %}
             <li>
-                <a href="{% url 'symptom_tracker:symptom-detail' symptom.pk %}">{{ symptom.symptom_type }}</a>
+                <a href="{% url 'symptom_tracker:symptom-detail' profile_id=symptom.profile.id pk=symptom.pk %}">{{ symptom.symptom_type }}</a>
             </li>
         {% endfor %}
     </ul>
-    <a href="{% url 'symptom_tracker:create-symptom' %}">Add New Symptom</a>
+    <!-- Pass profile_id to the 'create-symptom' URL -->
+    <a href="{% url 'symptom_tracker:create-symptom' profile_id=profile_id %}">Add New Symptom</a>
 {% endblock body %}
+

@@ -8,7 +8,7 @@
 {% block content %}
 
 <!-- Medication Logging Form -->
-<form method="post" action="{% url 'users:medicationlist' %}">
+<form method="post" action="{% url 'users:medication-list' %}">
     {% csrf_token %}
     <div class="form-group">
         <label for="name">Medication Name:</label>

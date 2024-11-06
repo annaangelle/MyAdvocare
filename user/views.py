@@ -43,3 +43,21 @@ class UserDeleteView(DeleteView):
     model = User
     template_name = 'user/user_confirm_delete.html'
     success_url = reverse_lazy('user_list')
+
+
+# Create your views here.
+from django.views import View
+from django.shortcuts import render, redirect
+from .models import User  # Adjust import according to your models
+from django.contrib.auth import login
+from django.shortcuts import redirect
+
+class ProfileMedicationView(View):
+    def get(self, request):
+        profiles = User.objects.filter(user=request.user)  # Assuming you have a ForeignKey to the user in Profile
+        return render(request, 'user/profile_medications.html', {'profiles': profiles})
+
+    def post(self, request):
+        selected_profile_id = request.POST.get('profile_id')
+        return redirect('medication:medication-list')  # Redirect to medication list after selection
+

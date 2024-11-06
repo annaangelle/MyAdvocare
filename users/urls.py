@@ -1,28 +1,43 @@
 """Accounts app URL Configuration."""
 
-from django.urls import path
+from django.urls import path, include
 
 from users import views
 
 # from . import views
 
 # from users import views as users_views
-
-# from . import views
-
+from . import views
+from .views import select_profile, use_profile, create_profile, ProfileDetailView, SignUpView,
+from django.urls import path
+from . import views
 app_name = "users"
 
 urlpatterns = [
-    # path("signup/", users_views.SignUpView.as_view(), name="signup"),
-    # path('medications/', views.medicationlist, name='medicationlist'),
-    path("signup/", views.SignUpView.as_view(), name="signup"),
-    path("select-profile/", views.select_profile, name="select_profile"),
-    path("use-profile/<int:profile_id>/", views.use_profile, name="use_profile"),
-    path("create-profile/", views.create_profile, name="create_profile"),
-    # CRUD URL profiles
-    path("profile/create/", views.ProfileCreateView.as_view(), name="profile_create"),
-    path("profile/list/", views.ProfileListView.as_view(), name="profile_list"),
-    path("profile/<int:pk>/", views.ProfileDetailView.as_view(), name="profile_detail"),
-    path("profile/update/<int:pk>/", views.ProfileUpdateView.as_view(), name="profile_update"),
-    path("profile/delete/<int:pk>/", views.ProfileDeleteView.as_view(), name="profile_delete"),
+    # SignUp view
+    path("signup/", SignUpView.as_view(), name="signup"),
+
+    # Medications app URLs
+    path('medications/', include('medication.urls')),
+
+    # Profile select and create
+    path('user/profile/select/', select_profile, name='select-profile'),
+    path('user/profile/create/', create_profile, name='create-profile'),
+
+
+    # User creation view
+    path('user/', views.UserCreateView.as_view(), name='user_create'),  # User creation URL
+
+    # Profile list view for a specific user
+    path('user/<int:user_id>/profile/list/', views.ProfileListView.as_view(), name='profile_list'),  # Profile list for user
+
+    # Profile create, update, and delete views
+    path('user/<int:user_id>/profile/create/', views.ProfileCreateView.as_view(), name='profile_create'),  # Create profile for user
+    path('user/<int:user_id>/profile/select/', views.ProfileSelectView.as_view(), name='profile_create'),  # Create profile for user
+
+    path('user/<int:user_id>/profile/update/<int:pk>/', views.ProfileUpdateView.as_view(), name='profile_update'),  # Update profile for user
+    path('user/<int:user_id>/profile/delete/<int:pk>/', views.ProfileDeleteView.as_view(), name='profile_delete'),  # Delete profile for user
+
+    # Profile detail view
+    path('user/<int:user_id>/profile/<int:pk>/', views.ProfileDetailView.as_view(), name='profile_detail'),  # View specific profile
 ]

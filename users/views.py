@@ -20,15 +20,18 @@ class SignUpView(CreateView):
     success_url = reverse_lazy("login")
     extra_context = {"title_text": "Sign Up", "button_text": "Register"}
 
-
+from django.urls import reverse
+from .models import Profile
 @login_required
 def select_profile(request):
     """View to select a profile for the logged-in user."""
     # Retrieve all profiles for the current user
     # print(f"User: {request.user}")
     user_profiles = Profile.objects.filter(user=request.user)
-    return render(request, "select_profile.html", {"profiles": user_profiles})
-
+    if request.method == "POST":
+        selected_profile_id = request.POST.get("profile_id")
+        return redirect('medication:dashboard', profile_id=selected_profile_id)
+    return render(request, 'users/select_profile.html', {'profiles': user_profiles})
 
 @login_required
 def use_profile(request, profile_id):
@@ -55,6 +58,7 @@ def create_profile(request):
     return render(request, "create_profile.html", {"form": form})
 
 
+# views.py
 class ProfileCreateView(CreateView):
     """Create a new profile for the logged-in user."""
 
@@ -66,10 +70,11 @@ class ProfileCreateView(CreateView):
 
     def form_valid(self, form):
         """Set the user for the profile to the currently logged-in user."""
-        form.instance.user = self.request.user
+        form.instance.user = self.request.user  # This links the profile to the logged-in user (CustomUser)
         return super().form_valid(form)
 
 
+# views.py
 class ProfileListView(ListView):
     """List all profiles for the logged-in user."""
 
@@ -77,7 +82,7 @@ class ProfileListView(ListView):
     template_name = "profile_list.html"
     context_object_name = "profiles"
 
-    def get_queryset(self):  # noqa: D102
+    def get_queryset(self):  # Ensure only the current user's profiles are shown
         return Profile.objects.filter(user=self.request.user)
 
 
@@ -105,3 +110,5 @@ class ProfileDeleteView(DeleteView):
     model = Profile
     template_name = "profile_confirm_delete.html"
     success_url = reverse_lazy("users:profile_list")
+
+

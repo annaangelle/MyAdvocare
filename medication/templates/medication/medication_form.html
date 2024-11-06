@@ -1,0 +1,17 @@
+<html>
+<head>
+    <title>Add/Update Medication</title>
+</head>
+<body>
+    <h1>{% if object %}Update{% else %}Add{% endif %} Medication</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}  <!-- Renders the form fields -->
+        <button type="submit">Submit</button>
+    </form>
+    <a href="{% url 'medication:medication-list' profile_id=profile.id %}">Back to List
+        
+    </a>
+</html>
+
+

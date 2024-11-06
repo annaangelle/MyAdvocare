@@ -1,0 +1,13 @@
+<html>
+<head>
+    <title>Delete Medication</title>
+</head>
+<body>
+    <h1>Are you sure you want to delete "{{ medication.name }}"?</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Confirm Delete</button>
+    </form>
+    <a href="{% url 'medication:medication-list' profile_id=medication.profile.id %}">Cancel</a>
+</body>
+</html>
