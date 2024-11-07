@@ -8,9 +8,10 @@ from users import views
 
 # from users import views as users_views
 from . import views
-from .views import select_profile, use_profile, create_profile, ProfileDetailView, SignUpView,
+from .views import select_profile, use_profile, create_profile, ProfileDetailView, SignUpView
 from django.urls import path
 from . import views
+from user.views import UserCreateView
 app_name = "users"
 
 urlpatterns = [
@@ -26,14 +27,14 @@ urlpatterns = [
 
 
     # User creation view
-    path('user/', views.UserCreateView.as_view(), name='user_create'),  # User creation URL
+    path('user/', UserCreateView.as_view(), name='user_create'),  # User creation URL
 
     # Profile list view for a specific user
     path('user/<int:user_id>/profile/list/', views.ProfileListView.as_view(), name='profile_list'),  # Profile list for user
 
     # Profile create, update, and delete views
     path('user/<int:user_id>/profile/create/', views.ProfileCreateView.as_view(), name='profile_create'),  # Create profile for user
-    path('user/<int:user_id>/profile/select/', views.ProfileSelectView.as_view(), name='profile_create'),  # Create profile for user
+    path('user/<int:user_id>/profile/select/', views.select_profile, name='profile_create'),  # Create profile for user
 
     path('user/<int:user_id>/profile/update/<int:pk>/', views.ProfileUpdateView.as_view(), name='profile_update'),  # Update profile for user
     path('user/<int:user_id>/profile/delete/<int:pk>/', views.ProfileDeleteView.as_view(), name='profile_delete'),  # Delete profile for user

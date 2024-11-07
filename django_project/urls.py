@@ -31,7 +31,7 @@ urlpatterns = [
     path('', include('user.urls')),
 
     path('', include('medication.urls')),
-    path('', include('users.urls')),
+    #path('', include('users.urls')),
     path("", TemplateView.as_view(template_name="home.html"), name="home"),
     path(
         "team/",
@@ -53,7 +53,7 @@ urlpatterns = [
         TemplateView.as_view(template_name="about.html"),
         name="about",
     ),
-    path("", include("users.urls", namespace="users")),  # include
+    path("users/", include("users.urls", namespace="users")),  # include
     # path("accounts/", include("user_profile.urls")),
     path("profile/", include("user_profile.urls")),  # user_profile app URLS if needed
 ]
@@ -67,10 +67,10 @@ urlpatterns += [
         "",
         include("medication.urls"),
     ),
-    path(
-        "",
-        include("users.urls"),
-    ),
+    #path(
+    #    "",
+    #    include("users.urls"),
+    #),
     path(
         "accounts/password_change/",
         auth_views.PasswordChangeView.as_view(template_name="registration/password_change.html"),
