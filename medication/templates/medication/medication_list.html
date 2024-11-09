@@ -1,5 +1,4 @@
 <h1>Medication List</h1>
-
 <table>
     <tr>
         <th>Name</th>
@@ -8,22 +7,21 @@
         <th>Time Taken</th>
     </tr>
     {% for medication in object_list %}
-    <tr>
-        <td>{{ medication.name }}</td>
-        <td>{{ medication.dosage }}</td>
-        <td>{{ medication.date_taken }}</td>
-        <td>{{ medication.time_taken }}</td>
-        <td>
-            <a href="{% url 'medication:medication-detail' profile_id=profile_id pk=medication.pk %}">View</a>
-            <a href="{% url 'medication:medication-update' profile_id=profile_id pk=medication.pk %}">Edit</a>
-            <a href="{% url 'medication:medication-delete' profile_id=profile_id pk=medication.pk %}">Delete</a>
-        </td>
-    </tr>
+        <tr>
+            <td>{{ medication.name }}</td>
+            <td>{{ medication.dosage }}</td>
+            <td>{{ medication.date_taken }}</td>
+            <td>{{ medication.time_taken }}</td>
+            <td>
+                <a href="{% url 'medication:medication-detail' user_id=medication.profile.user.id profile_id=profile_id pk=medication.pk %}">View</a>
+                <a href="{% url 'medication:medication-update' user_id=medication.profile.user.id profile_id=profile_id pk=medication.pk %}">Edit</a>
+                <a href="{% url 'medication:medication-delete' user_id=medication.profile.user.id profile_id=profile_id pk=medication.pk %}">Delete</a>
+            </td>
+        </tr>
     {% empty %}
-    <tr>
-        <td colspan="4">No medications found.</td>
-    </tr>
+        <tr>
+            <td colspan="4">No medications found.</td>
+        </tr>
     {% endfor %}
 </table>
-
-<a href="{% url 'medication:medication-create' profile_id=profile_id %}">Add Medication</a>
+<a href="{% url 'medication:medication-create' user_id=user_id profile_id=profile_id %}">Add Medication</a>

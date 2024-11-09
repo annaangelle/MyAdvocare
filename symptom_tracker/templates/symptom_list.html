@@ -1,17 +1,18 @@
 {% extends "base_generic.html" %}
-
 {% block content %}
     <h1>Symptom List</h1>
-
     {% if symptoms %}
         <ul>
             {% for symptom in symptoms %}
-                <li>{{ symptom.symptom_type }} - {{ symptom.symptom_severity }}</li>
+                <li>
+                    <a href="{% url 'symptom_tracker:symptom-detail' user_id=user_id profile_id=profile_id pk=symptom.pk %}">
+                        {{ symptom.symptom_type }}
+                    </a>
+                </li>
             {% endfor %}
         </ul>
     {% else %}
         <p>No symptoms recorded.</p>
     {% endif %}
-
-    <a href="{% url 'create-symptom' user_id=user_id profile_id=profile_id %}">Add New Symptom</a>
-{% endblock %}
+    <a href="{% url 'symptom_tracker:create-symptom' user_id=user_id profile_id=profile_id %}">Add New Symptom</a>
+{% endblock content %}
