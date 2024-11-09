@@ -6,5 +6,5 @@
         {{ form.as_p }}
         <button type="submit">Submit</button>
     </form>
-    <a href="{% url 'users:profile_list' %}">Back to List</a>
+    <a href="{% url 'users:profile_list' user_id=profile.user.id %}">Back to Profile List</a>
 {% endblock content %}

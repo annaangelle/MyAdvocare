@@ -65,7 +65,7 @@ class ProfileCreateView(CreateView):
     model = Profile
     form_class = ProfileForm
     template_name = "generic_create_update_form.html"
-    success_url = reverse_lazy("users:profile_list")
+    success_url = reverse_lazy("users:profile_list", kwargs={"user_id": 1})  # Pass the user_id here dynamically
     extra_context = {"title_text": "Create Profile", "button_text": "Create"}
 
     def form_valid(self, form):
@@ -73,25 +73,32 @@ class ProfileCreateView(CreateView):
         form.instance.user = self.request.user  # This links the profile to the logged-in user (CustomUser)
         return super().form_valid(form)
 
+    def get_success_url(self):
+        """Override to include the user_id dynamically."""
+        return reverse_lazy("users:profile_list", kwargs={"user_id": self.request.user.id})
 
-# views.py
+
+
+
 class ProfileListView(ListView):
-    """List all profiles for the logged-in user."""
-
     model = Profile
-    template_name = "profile_list.html"
-    context_object_name = "profiles"
+    template_name = 'profile_list.html'
 
-    def get_queryset(self):  # Ensure only the current user's profiles are shown
-        return Profile.objects.filter(user=self.request.user)
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['profiles'] = Profile.objects.filter(user=self.request.user)  # Ensure profiles are for the logged-in user
+        return context
 
 
 class ProfileDetailView(DetailView):
-    """Display details of a specific profile."""
-
     model = Profile
-    template_name = "profile_detail.html"
-    context_object_name = "profile"
+    template_name = 'profile_detail.html'  # Assuming you have this template
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # Ensure the user_id is passed if needed for other URLs in the template
+        context['user_id'] = self.object.user.id
+        return context
 
 
 class ProfileUpdateView(UpdateView):
@@ -100,15 +107,21 @@ class ProfileUpdateView(UpdateView):
     model = Profile
     form_class = ProfileForm
     template_name = "generic_create_update_form.html"
-    success_url = reverse_lazy("users:profile_list")
+    #success_url = reverse_lazy("users:profile_list")
     extra_context = {"title_text": "Update Profile", "button_text": "Save Changes"}
+    def get_success_url(self):
+        # Retrieve the current user and profile object from `self.object`
+        user_id = self.request.user.id
+        profile_id = self.object.id
+        return reverse('users:profile_update', kwargs={'user_id': user_id, 'pk': profile_id})
 
 
 class ProfileDeleteView(DeleteView):
-    """Delete an existing profile."""
-
     model = Profile
-    template_name = "profile_confirm_delete.html"
-    success_url = reverse_lazy("users:profile_list")
+    template_name = 'profile_confirm_delete.html'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['user_id'] = self.object.user.id  # Ensure user_id is available
+        return context
 

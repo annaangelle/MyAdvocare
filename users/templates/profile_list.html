@@ -1,16 +1,14 @@
 {% extends "base_generic.html" %}
-
 {% block content %}
     <h2>Profile List</h2>
     <ul>
         {% for profile in profiles %}
             <li>
-                <a href="{% url 'users:profile_detail' pk=profile.pk %}">{{ profile.profile_name }}</a> <!-- Display the profile name -->
+                <a href="{% url 'users:profile_detail' user_id=profile.user.id pk=profile.pk %}">{{ profile.profile_name }}</a>
             </li>
         {% empty %}
             <li>No profiles available.</li>
         {% endfor %}
     </ul>
-    <a href="{% url 'users:profile_create' %}">Create New Profile</a>
+    <a href="{% url 'users:profile_create' user_id=request.user.id %}">Create New Profile</a>
 {% endblock content %}
-

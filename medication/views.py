@@ -1,18 +1,13 @@
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
-
 from django.shortcuts import get_object_or_404, redirect, render
-from django.urls import reverse_lazy
-from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
-from .models import Medication
-from users.models import Profile
-from users.forms import CustomUserCreationForm
-from django.views.generic import UpdateView
-from django.urls import reverse_lazy
-from .models import Medication
-from .forms import MedicationForm  # Import your form
 from django.urls import reverse
+from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 from django.views.generic.edit import CreateView
+
+from users.models import Profile
+
+from .forms import MedicationForm  # Import your form
 from .models import Medication
 
 
@@ -49,59 +44,67 @@ def medicationlist(request):
     )
     return render(request, "medications.html", {"medications": medications, "profiles": profiles})
 
+
 class MedicationListView(ListView):
     model = Medication
-    template_name = 'medication/medication_list.html'
+    template_name = "medication/medication_list.html"
 
     def get_queryset(self):
         # Ensure profile_id is retrieved from URL kwargs
-        profile_id = self.kwargs.get('profile_id')
+        profile_id = self.kwargs.get("profile_id")
         if profile_id is None:
             raise ValueError("Profile ID must be provided in the URL.")
         return Medication.objects.filter(profile_id=profile_id)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['profile_id'] = self.kwargs.get('profile_id')  # Pass profile_id to the template context
+        context["profile_id"] = self.kwargs.get("profile_id")
+        context["user_id"] = self.request.user.id  # Pass user_id to the template context
         return context
+
 
 class MedicationDetailView(DetailView):
     model = Medication
-    template_name = 'medication/medication_detail.html'  # Create this template
-    context_object_name = 'medication'
+    template_name = "medication/medication_detail.html"  # Create this template
+    context_object_name = "medication"
+
 
 # Update view already created, but ensure it uses the custom template
-
 
 
 class MedicationCreateView(CreateView):
     model = Medication
     form_class = MedicationForm
-    template_name = 'medication/medication_form.html'
+    template_name = "medication/medication_form.html"
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
-        kwargs['user'] = self.request.user  # Pass the logged-in user to the form
+        kwargs["user"] = self.request.user  # Pass the logged-in user to the form
         return kwargs
 
     def form_valid(self, form):
-        profile = get_object_or_404(Profile, id=self.kwargs['profile_id'])
+        profile = get_object_or_404(Profile, id=self.kwargs["profile_id"])
         form.instance.profile = profile
         return super().form_valid(form)
 
     def get_context_data(self, **kwargs):
+        # Pass user_id and profile_id into context for easier access in the template
         context = super().get_context_data(**kwargs)
-        context['profile'] = get_object_or_404(Profile, id=self.kwargs['profile_id'])
+        context["user_id"] = self.kwargs["user_id"]
+        context["profile_id"] = self.kwargs["profile_id"]
         return context
 
     def get_success_url(self):
-        return reverse('medication:medication-list', kwargs={'profile_id': self.kwargs['profile_id']})
+        return reverse(
+            "medication:medication-list",
+            kwargs={"user_id": self.kwargs["user_id"], "profile_id": self.kwargs["profile_id"]},
+        )
 
 
 class MedicationUpdateView(LoginRequiredMixin, UpdateView):
     model = Medication
     form_class = MedicationForm
-    template_name = 'medication/medication_form.html'
+    template_name = "medication/medication_form.html"
 
     def get_queryset(self):
         # Filter to only show medications for profiles of the logged-in user
@@ -109,31 +112,35 @@ class MedicationUpdateView(LoginRequiredMixin, UpdateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['profile'] = self.object.profile  # Assuming the Medication model has a profile field
+        context["profile"] = (
+            self.object.profile
+        )  # Assuming the Medication model has a profile field
+        context["user_id"] = self.request.user.id  # Pass the user ID
+        context["profile_id"] = self.object.profile.id  # Pass the profile ID
         return context
 
     def get_success_url(self):
-        return reverse('medication:medication-list', kwargs={'profile_id': self.object.profile.id})
+        # Ensure user_id and profile_id are in kwargs
+        return reverse(
+            "medication:medication-list",
+            kwargs={"user_id": self.kwargs["user_id"], "profile_id": self.kwargs["profile_id"]},
+        )
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
-        kwargs['user'] = self.request.user
+        kwargs["user"] = self.request.user
         return kwargs
+
 
 class MedicationDeleteView(LoginRequiredMixin, DeleteView):
     model = Medication
+
     def get_success_url(self):
-        return reverse('medication:medication-list', kwargs={'profile_id': self.object.profile.id})
+        # Ensure user_id and profile_id are in kwargs
+        return reverse(
+            "medication:medication-list",
+            kwargs={"user_id": self.kwargs["user_id"], "profile_id": self.kwargs["profile_id"]},
+        )
+
     def get_queryset(self):
         return Medication.objects.filter(profile__user=self.request.user)
-
-from django.views.generic import TemplateView
-
-class DashboardView(TemplateView):
-    template_name = 'medication/dashboard.html'  # Adjust path if needed
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        profile_id = self.kwargs['profile_id']
-        context['profile'] = get_object_or_404(Profile, id=profile_id)
-        return context

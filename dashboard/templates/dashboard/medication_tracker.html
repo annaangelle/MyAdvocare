@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medication Tracker</title>
+</head>
+<body>
+    <h1>Medication Tracker for {{ profile.user.username }}</h1>
+
+    <ul>
+        {% for medication in medications %}
+        <li>{{ medication.name }} - Dosage: {{ medication.dosage }} (Taken on {{ medication.time_logged }})</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'dashboard:dashboard' user_id=profile.user.id profile_id=profile.id %}">Back to Dashboard</a>
+</body>
+</html>
