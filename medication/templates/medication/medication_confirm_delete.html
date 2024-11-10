@@ -1,13 +1,19 @@
-<html>
-<head>
-    <title>Delete Medication</title>
-</head>
-<body>
-    <h1>Are you sure you want to delete "{{ medication.name }}"?</h1>
-    <form method="POST">
-        {% csrf_token %}
-        <button type="submit">Confirm Delete</button>
-    </form>
-    <a href="{% url 'medication:medication-list' profile_id=medication.profile.id %}">Cancel</a>
-</body>
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Delete Medication</title>
+    </head>
+    <meta charset="UTF-8">
+    <meta name="description"
+          content="Confirm deletion of medication from the symptom tracker.">
+    <meta name="keywords"
+          content="medication, delete, confirmation, symptom tracker">
+    <body>
+        <h1>Are you sure you want to delete "{{ medication.name }}"?</h1>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit">Confirm Delete</button>
+        </form>
+        <a href="{% url 'medication:medication-list' user_id=medication.profile.user.id profile_id=medication.profile.id %}">Cancel</a>
+    </body>
 </html>

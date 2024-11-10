@@ -6,5 +6,5 @@
         {% csrf_token %}
         <button type="submit">Confirm</button>
     </form>
-    <a href="{% url 'users:profile_list' %}">Cancel</a>
+    <a href="{% url 'users:profile_list' user_id=profile.user.id %}">Cancel</a>
 {% endblock content %}

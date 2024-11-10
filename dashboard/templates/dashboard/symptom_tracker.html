@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Symptom Tracker</title>
+</head>
+<body>
+    <h1>Symptom Tracker for {{ profile.user.username }}</h1>
+
+    <ul>
+        {% for symptom in symptoms %}
+        <li>{{ symptom.symptom_type }} - Severity: {{ symptom.get_symptom_severity_display }} ({{ symptom.date_logged }})</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'dashboard:dashboard' user_id=profile.user.id profile_id=profile.id %}">Back to Dashboard</a>
+</body>
+</html>
