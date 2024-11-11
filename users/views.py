@@ -121,7 +121,7 @@ class ProfileUpdateView(AuthenticatedUserMixin, ProfileOwnerMixin, UpdateView):
         # Retrieve the current user and profile object from `self.object`
         user_id = self.request.user.id
         profile_id = self.object.id
-        return reverse("users:profile_update", kwargs={"user_id": user_id, "pk": profile_id})
+        return reverse_lazy("users:profile_update", kwargs={"user_id": user_id, "pk": profile_id})
 
 
 class ProfileDeleteView(AuthenticatedUserMixin, ProfileOwnerMixin, DeleteView):

@@ -20,7 +20,7 @@ urlpatterns = [
     path("user/profile/select/", select_profile, name="select-profile"),
     path("user/profile/create/", create_profile, name="create-profile"),
     # User creation view
-    path("user/", views.UserCreateView.as_view(), name="user_create"),  # User creation URL
+    # path("user/", views.UserCreateView.as_view(), name="user_create"),  # User creation URL
     # Profile list view for a specific user
     path(
         "user/<int:user_id>/profile/list/", views.ProfileListView.as_view(), name="profile_list"
@@ -31,11 +31,11 @@ urlpatterns = [
         views.ProfileCreateView.as_view(),
         name="profile_create",
     ),  # Create profile for user
-    path(
-        "user/<int:user_id>/profile/select/",
-        views.ProfileSelectView.as_view(),
-        name="profile_create",
-    ),  # Create profile for user
+    # path(
+    # "user/<int:user_id>/profile/select/",
+    # views.ProfileSelectView.as_view(),
+    # name="profile_create",
+    # ),  # Create profile for user
     path(
         "user/<int:user_id>/profile/update/<int:pk>/",
         views.ProfileUpdateView.as_view(),
