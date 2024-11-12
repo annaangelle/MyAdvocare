@@ -1,12 +1,25 @@
-from django.shortcuts import render
+from django.contrib.auth.mixins import UserPassesTestMixin
+from django.core.exceptions import PermissionDenied
+from django.shortcuts import get_object_or_404, render
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
+from user.mixins import AuthenticatedUserMixin
+
 from .models import User  # Ensure you import the User model
 
+#custom mixin
+class UserOwnerMixin(UserPassesTestMixin):
+    """Restrict access to views if the logged-in user does not own the target user object."""
+    def test_func(self):
+        user = get_object_or_404(User, pk=self.kwargs['pk'])
+        return user == self.request.user
+
+    def handle_no_permission(self):
+        return redirect('/user/list/')
 
 # List View - Display all users
-class UserListView(ListView):
+class UserListView(AuthenticatedUserMixin, ListView):
     model = User
     template_name = 'user/user_list.html'
     context_object_name = 'users'
@@ -17,13 +30,13 @@ class UserListView(ListView):
         return User.objects.all()
 
 # Detail View - Display a specific user
-class UserDetailView(DetailView):
+class UserDetailView(AuthenticatedUserMixin, UserOwnerMixin, DetailView):
     model = User
     template_name = 'user/user_detail.html'
     context_object_name = 'user'
 
 # Create View - Add a new user
-class UserCreateView(CreateView):
+class UserCreateView(AuthenticatedUserMixin, CreateView):
     model = User
     template_name = 'user/generic_create_update_template.html'
     fields = ['username', 'email', 'first_name', 'last_name']  # Customize fields as needed
@@ -31,7 +44,7 @@ class UserCreateView(CreateView):
     extra_context = {'action': 'create'}
 
 # Update View - Edit an existing user
-class UserUpdateView(UpdateView):
+class UserUpdateView(AuthenticatedUserMixin, UserOwnerMixin, UpdateView):
     model = User
     template_name = 'user/generic_create_update_template.html'
     fields = ['username', 'email', 'first_name', 'last_name']
@@ -44,7 +57,7 @@ class UserUpdateView(UpdateView):
         return context
 
 # Delete View - Delete a specific user
-class UserDeleteView(DeleteView):
+class UserDeleteView(AuthenticatedUserMixin, UserOwnerMixin, DeleteView):
     model = User
     template_name = 'user/user_confirm_delete.html'
     success_url = reverse_lazy('user_list')
