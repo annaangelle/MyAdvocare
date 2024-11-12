@@ -8,13 +8,14 @@ from django.views.generic import (
     UpdateView,
 )
 
+from user.mixins import AuthenticatedUserMixin, SymptomListOwnerMixin, SymptomOwnerMixin
 from users.models import Profile
 
 from .models import Symptom
 
 
 # Create your views here.
-class CreateSymptomView(CreateView):
+class CreateSymptomView(AuthenticatedUserMixin, CreateView):
     model = Symptom
     fields = ["profile", "symptom_type", "symptom_severity", "notes"]
     success_url = reverse_lazy("symptom_tracker:symptom-list")
@@ -33,19 +34,8 @@ class CreateSymptomView(CreateView):
             kwargs={"user_id": self.kwargs["user_id"], "profile_id": self.kwargs["profile_id"]},
         )
 
-    """def get_form(self, form_class=None):
-        form = super().get_form(form_class)
-        # Limit profile choices to those of the logged-in user
-        form.fields["profile"].queryset = self.request.user.profiles.all()
-        return form
 
-    def get_success_url(self):
-        return reverse_lazy(
-            "symptom_tracker:symptom-list", kwargs={"profile_id": self.kwargs["profile_id"]}
-        )"""
-
-
-class ListSymptomView(ListView):
+class ListSymptomView(AuthenticatedUserMixin, SymptomListOwnerMixin, ListView):
     model = Symptom
     template_name = "symptom_list.html"
     context_object_name = "symptoms"
@@ -63,27 +53,13 @@ class ListSymptomView(ListView):
         context["profile_id"] = self.kwargs["profile_id"]
         return context
 
-    """def get_queryset(self):
-        user_id = self.kwargs['user_id']
-        profile_id = self.kwargs['profile_id']
-        profile = get_object_or_404(Profile, id=profile_id, user_id=user_id)
-        return Symptom.objects.filter(profile=profile)
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        # Make sure the profile is available in the context
-        profile_id = self.kwargs['profile_id']
-        profile = get_object_or_404(Profile, id=profile_id)
-        context['profile'] = profile
-        return context"""
-
-
-class DetailSymptomView(DetailView):
+class DetailSymptomView(AuthenticatedUserMixin, SymptomOwnerMixin, DetailView):
     model = Symptom
     template_name = "symptom_detail.html"
 
 
-class UpdateSymptomView(UpdateView):
+class UpdateSymptomView(AuthenticatedUserMixin, SymptomOwnerMixin, UpdateView):
     model = Symptom
     fields = ["symptom_type", "symptom_severity", "notes"]
     success_url = reverse_lazy("symptom_tracker:symptom-list")
@@ -107,7 +83,7 @@ class UpdateSymptomView(UpdateView):
         return context
 
 
-class DeleteSymptomView(DeleteView):
+class DeleteSymptomView(AuthenticatedUserMixin, SymptomOwnerMixin, DeleteView):
     model = Symptom
     template_name = "symptom_delete.html"
 
@@ -124,13 +100,3 @@ class DeleteSymptomView(DeleteView):
         context["user_id"] = self.kwargs["user_id"]
         context["profile_id"] = self.kwargs["profile_id"]
         return context
-
-
-class SymptomListView(ListView):
-    model = Symptom
-    template_name = "symptom_list.html"
-
-    def get_queryset(self):
-        user_id = self.kwargs["user_id"]
-        profile_id = self.kwargs["profile_id"]
-        return Symptom.objects.filter(profile__id=profile_id)
