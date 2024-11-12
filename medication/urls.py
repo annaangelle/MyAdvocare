@@ -46,9 +46,8 @@ urlpatterns += [
 ]
 # Successful URLs
 # http://127.0.0.1:8000/user/1/profile/1/dashboard/
-# Unsuccessful URLs
-# http://127.0.0.1:8000/user/1/profile/1/dashboard/dashboard/
-# http://127.0.0.1:8000/user/1/profile/1/dashboard/dashboard/create/
-# http://127.0.0.1:8000/user/1/profile/1/dashboard/dashboard/1/
-# http://127.0.0.1:8000/user/1/profile/1/dashboard/dashboard/1/update/
-# http://127.0.0.1:8000/user/1/profile/1/dashboard/dashboard/1/delete/
+# http://127.0.0.1:8000/user/1/profile/1/dashboard/medications/
+# http://127.0.0.1:8000/user/1/profile/1/dashboard/medications/create/
+# http://127.0.0.1:8000/user/1/profile/1/dashboard/medications/1/
+# http://127.0.0.1:8000/user/1/profile/1/dashboard/medications/1/update/
+# http://127.0.0.1:8000/user/1/profile/1/dashboard/medications/1/delete/

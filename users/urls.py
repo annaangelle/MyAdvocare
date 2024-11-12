@@ -8,8 +8,10 @@ from user.views import UserCreateView
 # from users import views as users_views
 from . import views
 from .views import select_profile, use_profile, create_profile, ProfileDetailView, SignUpView
+from .views import select_profile, use_profile, create_profile, ProfileDetailView, SignUpView
 from django.urls import path
 from . import views
+from user.views import UserCreateView
 app_name = "users"
 
 urlpatterns = [
