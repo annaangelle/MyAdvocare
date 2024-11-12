@@ -1,13 +1,18 @@
-{% block body %}
+{% extends "base_generic.html" %}
+{% block content %}
     <h1>Symptom List</h1>
-    <ul>
-        {% for symptom in object_list %}
-            <li>
-                <a href="{% url 'symptom_tracker:symptom-detail' profile_id=symptom.profile.id pk=symptom.pk %}">{{ symptom.symptom_type }}</a>
-            </li>
-        {% endfor %}
-    </ul>
-    <!-- Pass profile_id to the 'create-symptom' URL -->
-    <a href="{% url 'symptom_tracker:create-symptom' profile_id=profile_id %}">Add New Symptom</a>
-{% endblock body %}
-
+    {% if symptoms %}
+        <ul>
+            {% for symptom in symptoms %}
+                <li>
+                    <a href="{% url 'symptom_tracker:symptom-detail' user_id=user_id profile_id=profile_id pk=symptom.pk %}">
+                        {{ symptom.symptom_type }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No symptoms recorded.</p>
+    {% endif %}
+    <a href="{% url 'symptom_tracker:create-symptom' user_id=user_id profile_id=profile_id %}">Add New Symptom</a>
+{% endblock content %}

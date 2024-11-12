@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>Welcome to your Dashboard!</h1>
+
+    <h2>Select a tracker:</h2>
+    <ul>
+        <li><a href="{% url 'dashboard:symptom_tracker' user_id=profile.user.id profile_id=profile.id %}">Symptom Tracker</a></li>
+        <li><a href="{% url 'dashboard:medication_tracker' user_id=profile.user.id profile_id=profile.id %}">Medication Tracker</a></li>
+    </ul>
+</body>
+</html>

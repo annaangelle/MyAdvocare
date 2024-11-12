@@ -24,6 +24,11 @@ class UserListView(AuthenticatedUserMixin, ListView):
     template_name = 'user/user_list.html'
     context_object_name = 'users'
 
+    def get_queryset(self):
+        # Optional: Check if the queryset is correct
+        print("Fetching user list")  # Check that the correct data is being fetched
+        return User.objects.all()
+
 # Detail View - Display a specific user
 class UserDetailView(AuthenticatedUserMixin, UserOwnerMixin, DetailView):
     model = User

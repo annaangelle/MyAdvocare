@@ -1,10 +1,9 @@
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import get_object_or_404, redirect
-
+from users.models import Profile  # Import relevant models for ownership checks
 from medication.models import Medication
 from symptom_tracker.models import Symptom
-from users.models import Profile  # Import relevant models for ownership checks
 
 
 class AnonymousUserMixin(UserPassesTestMixin):
@@ -19,7 +18,6 @@ class AnonymousUserMixin(UserPassesTestMixin):
 class AuthenticatedUserMixin(LoginRequiredMixin):
     """ Restrict view access to authenticated (logged in) users only. """
     login_url = '/login/'  # Redirects to login page if user not logged in
-
 
 class ProfileOwnerMixin(UserPassesTestMixin):
     """ Restrict access to views if the user does not own the profile. """
