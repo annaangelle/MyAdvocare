@@ -43,10 +43,10 @@ class MedicationOwnerMixin(UserPassesTestMixin):
         return medication.profile.user == self.request.user
 
     def handle_no_permission(self):
-        # Redirect unauthorized access to the medication list for the profile
-        return redirect(f'/user/profile/{self.kwargs["profile_id"]}/medications/')
-
-
+        # Redirect unauthorized users to the medication list for the profile
+        profile_id = self.kwargs.get('profile_id')
+        return redirect(f'/user/profile/{profile_id}/medications/')
+    
 class SymptomOwnerMixin(UserPassesTestMixin):
     """Restrict access to medication views if the user does not own the profile linked to the medication."""
 
