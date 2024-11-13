@@ -1,3 +1,4 @@
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.shortcuts import get_object_or_404
 from django.urls import reverse, reverse_lazy
 from django.views.generic import (
@@ -8,14 +9,21 @@ from django.views.generic import (
     UpdateView,
 )
 
-from user.mixins import AuthenticatedUserMixin, SymptomListOwnerMixin, SymptomOwnerMixin
 from users.models import Profile
 
 from .models import Symptom
 
 
+class UserProfileOwnershipMixin(UserPassesTestMixin):
+    def test_func(self):
+        # Retrieve profile_id from the view kwargs and check ownership
+        profile_id = self.kwargs.get("profile_id") or self.get_object().profile.id
+        profile = get_object_or_404(Profile, id=profile_id)
+        return profile.user == self.request.user
+
+
 # Create your views here.
-class CreateSymptomView(AuthenticatedUserMixin, CreateView):
+class CreateSymptomView(LoginRequiredMixin, UserProfileOwnershipMixin, CreateView):
     model = Symptom
     fields = ["profile", "symptom_type", "symptom_severity", "notes"]
     success_url = reverse_lazy("symptom_tracker:symptom-list")
@@ -35,7 +43,7 @@ class CreateSymptomView(AuthenticatedUserMixin, CreateView):
         )
 
 
-class ListSymptomView(AuthenticatedUserMixin, SymptomListOwnerMixin, ListView):
+class ListSymptomView(LoginRequiredMixin, ListView):
     model = Symptom
     template_name = "symptom_list.html"
     context_object_name = "symptoms"
@@ -54,12 +62,12 @@ class ListSymptomView(AuthenticatedUserMixin, SymptomListOwnerMixin, ListView):
         return context
 
 
-class DetailSymptomView(AuthenticatedUserMixin, SymptomOwnerMixin, DetailView):
+class DetailSymptomView(LoginRequiredMixin, UserProfileOwnershipMixin, DetailView):
     model = Symptom
     template_name = "symptom_detail.html"
 
 
-class UpdateSymptomView(AuthenticatedUserMixin, SymptomOwnerMixin, UpdateView):
+class UpdateSymptomView(LoginRequiredMixin, UserProfileOwnershipMixin, UpdateView):
     model = Symptom
     fields = ["symptom_type", "symptom_severity", "notes"]
     success_url = reverse_lazy("symptom_tracker:symptom-list")
@@ -83,7 +91,7 @@ class UpdateSymptomView(AuthenticatedUserMixin, SymptomOwnerMixin, UpdateView):
         return context
 
 
-class DeleteSymptomView(AuthenticatedUserMixin, SymptomOwnerMixin, DeleteView):
+class DeleteSymptomView(LoginRequiredMixin, UserProfileOwnershipMixin, DeleteView):
     model = Symptom
     template_name = "symptom_delete.html"
 
