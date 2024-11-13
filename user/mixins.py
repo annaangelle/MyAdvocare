@@ -44,9 +44,10 @@ class MedicationOwnerMixin(UserPassesTestMixin):
 
     def handle_no_permission(self):
         # Redirect unauthorized users to the medication list for the profile
-        profile_id = self.kwargs.get('profile_id')
-        return redirect(f'/user/profile/{profile_id}/medications/')
-    
+        profile_id = self.kwargs.get("profile_id")
+        return redirect(f"/user/profile/{profile_id}/medications/")
+
+
 class SymptomOwnerMixin(UserPassesTestMixin):
     """Restrict access to medication views if the user does not own the profile linked to the medication."""
 
@@ -57,23 +58,3 @@ class SymptomOwnerMixin(UserPassesTestMixin):
     def handle_no_permission(self):
         # Redirect unauthorized access to the symptom list for the profile
         return redirect(f'/user/profile/{self.kwargs["profile_id"]}/symptoms/')
-
-
-class SymptomListOwnerMixin(UserPassesTestMixin):
-    """Restrict access to symptom views if the user does not own the profile linked to the symptom."""
-
-    def test_func(self):
-        # Check if this is a List view without 'pk'
-        if "pk" in self.kwargs:
-            symptom = get_object_or_404(Symptom, id=self.kwargs["pk"])
-            return symptom.profile.user == self.request.user
-        else:
-            # Use profile_id to verify ownership for list views
-            profile = get_object_or_404(Profile, id=self.kwargs["profile_id"])
-            return profile.user == self.request.user
-
-    def handle_no_permission(self):
-        # Redirect unauthorized access to the symptom list for the profile
-        return redirect(
-            f'/user/{self.request.user.id}/profile/{self.kwargs["profile_id"]}/symptoms/'
-        )
