@@ -6,7 +6,7 @@ from users.models import Profile  # Import your Profile model
 class MedicationForm(forms.ModelForm):
     class Meta:
         model = Medication
-        fields = ['name', 'dosage', 'date_taken', 'time_taken', 'profile']  # Include 'profile' here
+        fields = ['name', 'dosage', 'date_taken', 'time_taken', 'profile']
 
     def __init__(self, *args, **kwargs):
         user = kwargs.pop('user')  # Get the user from the view
