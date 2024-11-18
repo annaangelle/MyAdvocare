@@ -94,7 +94,7 @@ class MedicationViewTests(TestCase):
         )
 
     def test_create_medication(self):
-        medication = Medication.objects.create(
+        #medication = Medication.objects.create(
         self.user = CustomUser.objects.create_user(
             email="testuser@example.com",
             password="password"
@@ -162,6 +162,7 @@ class MedicationViewTests(TestCase):
         medication = Medication.objects.get(id=self.medication.id)
         self.assertEqual(medication.name, "Ibuprofen")
         self.assertEqual(medication.profile, self.profile)  # Ensure medication is linked to the correct profile
+        Medication.objects.create(
             name="Aspirin",
             dosage="100mg",
             date_taken="2024-11-16",
