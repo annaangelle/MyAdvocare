@@ -1,7 +1,7 @@
 from django.urls import path
 
 from medication import views
-
+from dashboard.views import dashboard
 from .views import (
     MedicationCreateView,
     MedicationDeleteView,
@@ -12,31 +12,15 @@ from .views import (
 app_name = "medication"  # Namespace for URL patterns
 
 urlpatterns = [
-    path(
-        "user/<int:user_id>/profile/<int:profile_id>/dashboard/medications/",
-        views.MedicationListView.as_view(),
-        name="medication-list",
-    ),
-    path(
-        "user/<int:user_id>/profile/<int:profile_id>/dashboard/medications/create/",
-        MedicationCreateView.as_view(),
-        name="medication-create",
-    ),
-    path(
-        "user/<int:user_id>/profile/<int:profile_id>/dashboard/medications/<int:pk>/",
-        MedicationDetailView.as_view(),
-        name="medication-detail",
-    ),
-    path(
-        "user/<int:user_id>/profile/<int:profile_id>/dashboard/medications/<int:pk>/update/",
-        MedicationUpdateView.as_view(),
-        name="medication-update",
-    ),
-    path(
-        "user/<int:user_id>/profile/<int:profile_id>/dashboard/medications/<int:pk>/delete/",
-        MedicationDeleteView.as_view(),
-        name="medication-delete",
-    ),
+    path('user/<int:user_id>/profile/<int:profile_id>/dashboard/medications/create/', MedicationCreateView.as_view(), name='medication-create'),
+    path('user/<int:user_id>/profile/<int:profile_id>/dashboard/medications/<int:pk>/delete/', MedicationDeleteView.as_view(), name='medication-delete'),
+
+    path("user/<int:user_id>/profile/<int:profile_id>/dashboard/",views.DashboardView.as_view(),name="profile-dashboard",),
+    path("user/<int:user_id>/profile/<int:profile_id>/dashboard/medications/",views.MedicationListView.as_view(),name="medication-list"),
+    path("user/<int:user_id>/profile/<int:profile_id>/dashboard/medications/create/",MedicationCreateView.as_view(),name="medication-create"),
+    path("user/<int:user_id>/profile/<int:profile_id>/dashboard/medications/<int:pk>/",MedicationDetailView.as_view(),name="medication-detail"),
+    path("user/<int:user_id>/profile/<int:profile_id>/dashboard/medications/<int:pk>/update/",MedicationUpdateView.as_view(),name="medication-update"),
+    path("user/<int:user_id>/profile/<int:profile_id>/dashboard/medications/<int:pk>/delete/",MedicationDeleteView.as_view(),name="medication-delete"),
 ]
 
 urlpatterns += [
