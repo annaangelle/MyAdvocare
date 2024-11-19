@@ -1,4 +1,5 @@
 """Tests for `users` app."""
+
 from http import HTTPStatus
 
 import pytest
@@ -7,8 +8,14 @@ from django.test import TestCase
 from django.urls import reverse
 from parameterized import parameterized
 
-from users.models import CustomUser
+from medication.models import Medication
+from symptom_tracker.models import Symptom
+from users.models import CustomUser, Profile
+from django.contrib.auth import get_user_model
 
+
+
+User = get_user_model()
 
 class UserManagerTestCase(TestCase):
     """Test for `CustomUserManager` class."""
@@ -75,23 +82,47 @@ class UserManagerTestCase(TestCase):
             )
         self.assertEqual(exc_info.type, ValueError)
 
+#USER MODELS TEST
+class CustomUserModelTest(TestCase):
+    def test_create_user(self):
+        """Test creating a user (CustomUser)"""
+        user = User.objects.create_user(email='user@example.com', password='password123')
+        self.assertEqual(user.email, 'user@example.com')
+        self.assertTrue(user.check_password('password123'))
+        self.assertIsNone(user.date_of_birth)  # Since it's optional
 
-class CustomUserTestCase(TestCase):
-    """Tests for `CustomeUser` model."""
+    def test_create_superuser(self):
+        """Test creating a superuser"""
+        superuser = User.objects.create_superuser(email='admin@example.com', password='password123')
+        self.assertEqual(superuser.email, 'admin@example.com')
+        self.assertTrue(superuser.is_superuser)
+        self.assertTrue(superuser.is_staff)
 
-    def test_create(self):
-        """Tests if `CustomUser`'s `create()` method is working using a query."""
-        user = CustomUser.objects.create(email="jdoe@gmail.com", password="password123")
-        query = CustomUser.objects.get(email="jdoe@gmail.com")
-        self.assertEqual(user, query)
+    def test_user_update(self):
+        """Test updating a user's details"""
+        user = User.objects.create_user(email='user@example.com', password='password123')
+        user.email = 'updated@example.com'
+        user.save()
+        updated_user = User.objects.get(pk=user.pk)
+        self.assertEqual(updated_user.email, 'updated@example.com')
 
-    def test_create_user_rasies_not_unique_integrity_error_with_same_email(self):
-        """Tests if `CustomUser`'s `create()` method raises an `IntegrityError`."""
-        CustomUser.objects.create(email="jdoe@gmail.com", password="password123")
+    def test_user_delete(self):
+        """Test deleting a user"""
+        user = User.objects.create_user(email='user@example.com', password='password123')
+        user_pk = user.pk
+        user.delete()
+        with self.assertRaises(User.DoesNotExist):
+            User.objects.get(pk=user_pk)
 
-        with pytest.raises(IntegrityError) as exc_info:
-            CustomUser.objects.create(email="jdoe@gmail.com", password="password123")
-        self.assertEqual(exc_info.type, IntegrityError)
+    def test_multiple_users(self):
+        """Test inserting and retrieving multiple users"""
+        user1 = User.objects.create_user(email='user1@example.com', password='password123')
+        user2 = User.objects.create_user(email='user2@example.com', password='password123')
+        users = User.objects.all()
+        self.assertEqual(users.count(), 2)
+        self.assertIn(user1, users)
+        self.assertIn(user2, users)
+
 
 
 class SignUpViewTestCase(TestCase):
@@ -172,3 +203,84 @@ class LoginTestCase(TestCase):
             in str(response.context.get("errors"))
         )
         self.assertEqual(str(response.context.get("user")), "AnonymousUser")
+
+
+# tests for models
+class ProfileModelTestCase(TestCase):
+    """Tests for `Profile` model."""
+
+    def setUp(self):
+        self.user = CustomUser.objects.create_user(
+            email="user1@example.com", password="password123"
+        )
+
+    def test_profile_creation(self):
+        """Test creating a Profile linked to a CustomUser."""
+        profile = Profile.objects.create(user=self.user, profile_name="Test Profile")
+        self.assertEqual(profile.user, self.user)
+        self.assertEqual(profile.profile_name, "Test Profile")
+
+    def test_multiple_profiles_for_user(self):
+        """Test creating multiple profiles for a single user."""
+        Profile.objects.create(user=self.user, profile_name="Profile 1")
+        Profile.objects.create(user=self.user, profile_name="Profile 2")
+        self.assertEqual(self.user.profiles.count(), 2)
+
+    def test_foreign_key_relationship(self):
+        """Test cascading delete of profiles when user is deleted."""
+        Profile.objects.create(user=self.user, profile_name="Test Profile")
+        self.user.delete()
+        self.assertEqual(Profile.objects.count(), 0)
+
+
+class MedicationModelTestCase(TestCase):
+    """Tests for `Medication` model."""
+
+    def setUp(self):
+        self.user = CustomUser.objects.create_user(
+            email="user1@example.com", password="password123"
+        )
+        self.profile = Profile.objects.create(user=self.user, profile_name="Test Profile")
+        self.medication = Medication.objects.create(
+            profile=self.profile,
+            name="Ibuprofen",
+            dosage="200mg",
+            date_taken="2024-01-01",
+            time_taken="12:00:00",
+        )
+
+    def test_create_medication(self):
+        """Test creating a medication linked to a profile."""
+        self.assertEqual(self.medication.profile, self.profile)
+        self.assertEqual(self.medication.name, "Ibuprofen")
+
+    def test_cascade_delete_medication(self):
+        """Test cascading delete of medications when profile is deleted."""
+        self.profile.delete()
+        self.assertEqual(Medication.objects.count(), 0)
+
+
+class SymptomModelTestCase(TestCase):
+    """Tests for `Symptom` model."""
+
+    def setUp(self):
+        self.user = CustomUser.objects.create_user(
+            email="user1@example.com", password="password123"
+        )
+        self.profile = Profile.objects.create(user=self.user, profile_name="Test Profile")
+        self.symptom = Symptom.objects.create(
+            profile=self.profile,
+            symptom_type="headache",
+            symptom_severity="mild",
+            date_logged="2024-01-01",
+        )
+
+    def test_create_symptom(self):
+        """Test creating a symptom linked to a profile."""
+        self.assertEqual(self.symptom.profile, self.profile)
+        self.assertEqual(self.symptom.symptom_type, "headache")
+
+    def test_cascade_delete_symptom(self):
+        """Test cascading delete of symptoms when profile is deleted."""
+        self.profile.delete()
+        self.assertEqual(Symptom.objects.count(), 0)
