@@ -256,3 +256,171 @@ class SymptomModelTestCase(TestCase):
         """Test cascading delete of symptoms when profile is deleted."""
         self.profile.delete()
         self.assertEqual(Symptom.objects.count(), 0)
+
+
+# tests for views
+class ProfileViewTestCase(TestCase):
+    """Tests for Profile views with RBAC."""
+
+    def setUp(self):
+        self.user = CustomUser.objects.create_user(
+            email="user1@example.com", password="password123"
+        )
+        self.other_user = CustomUser.objects.create_user(
+            email="user2@example.com", password="password123"
+        )
+        self.profile = Profile.objects.create(user=self.user, profile_name="Test Profile")
+
+    def test_profile_list_view(self):
+        """Test ProfileListView for logged-in user."""
+        self.client.login(email="user1@example.com", password="password123")
+        response = self.client.get(reverse("users:profile_list"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, self.profile.profile_name)
+
+    def test_profile_detail_view_authorized(self):
+        """Test ProfileDetailView for the owner."""
+        self.client.login(email="user1@example.com", password="password123")
+        response = self.client.get(reverse("users:profile_detail", args=[self.profile.id]))
+        self.assertEqual(response.status_code, 200)
+
+    def test_profile_detail_view_unauthorized(self):
+        """Test ProfileDetailView for a non-owner."""
+        self.client.login(email="user2@example.com", password="password123")
+        response = self.client.get(reverse("users:profile_detail", args=[self.profile.id]))
+        self.assertEqual(response.status_code, 302)  # Redirect for unauthorized
+
+    def test_create_profile(self):
+        """Test creating a new profile."""
+        self.client.login(email="user1@example.com", password="password123")
+        response = self.client.post(
+            reverse("users:profile_create"), {"profile_name": "New Profile"}
+        )
+        self.assertEqual(response.status_code, 302)  # Redirect after creation
+        self.assertEqual(Profile.objects.filter(user=self.user).count(), 2)
+
+    def test_update_profile(self):
+        """Test updating an existing profile."""
+        self.client.login(email="user1@example.com", password="password123")
+        response = self.client.post(
+            reverse("users:profile_update", args=[self.profile.id]),
+            {"profile_name": "Updated Profile"},
+        )
+        self.assertEqual(response.status_code, 302)
+        self.profile.refresh_from_db()
+        self.assertEqual(self.profile.profile_name, "Updated Profile")
+
+    def test_delete_profile(self):
+        """Test deleting a profile."""
+        self.client.login(email="user1@example.com", password="password123")
+        response = self.client.post(reverse("users:profile_delete", args=[self.profile.id]))
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(Profile.objects.filter(user=self.user).count(), 0)
+
+
+class MedicationViewTestCase(TestCase):
+    """Tests for Medication views with RBAC."""
+
+    def setUp(self):
+        self.user = CustomUser.objects.create_user(
+            email="user1@example.com", password="password123"
+        )
+        self.other_user = CustomUser.objects.create_user(
+            email="user2@example.com", password="password123"
+        )
+        self.profile = Profile.objects.create(user=self.user, profile_name="Test Profile")
+        self.medication = Medication.objects.create(
+            profile=self.profile,
+            name="Ibuprofen",
+            dosage="200mg",
+            date_taken="2024-01-01",
+            time_taken="12:00:00",
+        )
+
+    def test_medication_list_view(self):
+        """Test MedicationListView for the owner."""
+        self.client.login(email="user1@example.com", password="password123")
+        response = self.client.get(reverse("medication:medication-list", args=[self.profile.id]))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, self.medication.name)
+
+    def test_create_medication(self):
+        """Test creating a medication for the owner."""
+        self.client.login(email="user1@example.com", password="password123")
+        response = self.client.post(
+            reverse("medication:medication-create", args=[self.profile.id]),
+            {
+                "name": "Paracetamol",
+                "dosage": "500mg",
+                "date_taken": "2024-01-02",
+                "time_taken": "08:00:00",
+            },
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(Medication.objects.filter(profile=self.profile).count(), 2)
+
+    def test_create_medication_unauthorized(self):
+        """Test creating a medication for another user's profile."""
+        self.client.login(email="user2@example.com", password="password123")
+        response = self.client.post(
+            reverse("medication:medication-create", args=[self.profile.id]),
+            {
+                "name": "Paracetamol",
+                "dosage": "500mg",
+                "date_taken": "2024-01-02",
+                "time_taken": "08:00:00",
+            },
+        )
+        self.assertEqual(response.status_code, 302)  # Redirect unauthorized
+        self.assertEqual(Medication.objects.filter(profile=self.profile).count(), 1)
+
+    def test_delete_medication(self):
+        """Test deleting a medication."""
+        self.client.login(email="user1@example.com", password="password123")
+        response = self.client.post(
+            reverse("medication:medication-delete", args=[self.medication.id])
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(Medication.objects.filter(profile=self.profile).count(), 0)
+
+
+class SymptomViewTestCase(TestCase):
+    """Tests for Symptom views with RBAC."""
+
+    def setUp(self):
+        self.user = CustomUser.objects.create_user(
+            email="user1@example.com", password="password123"
+        )
+        self.profile = Profile.objects.create(user=self.user, profile_name="Test Profile")
+        self.symptom = Symptom.objects.create(
+            profile=self.profile,
+            symptom_type="headache",
+            symptom_severity="mild",
+            date_logged="2024-01-01",
+        )
+
+    def test_symptom_list_view(self):
+        """Test SymptomListView for the owner."""
+        self.client.login(email="user1@example.com", password="password123")
+        response = self.client.get(reverse("symptom_tracker:symptom-list", args=[self.profile.id]))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, self.symptom.symptom_type)
+
+    def test_create_symptom(self):
+        """Test creating a symptom for the owner."""
+        self.client.login(email="user1@example.com", password="password123")
+        response = self.client.post(
+            reverse("symptom_tracker:symptom-create", args=[self.profile.id]),
+            {"symptom_type": "cough", "symptom_severity": "severe", "date_logged": "2024-01-02"},
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(Symptom.objects.filter(profile=self.profile).count(), 2)
+
+    def test_delete_symptom(self):
+        """Test deleting a symptom."""
+        self.client.login(email="user1@example.com", password="password123")
+        response = self.client.post(
+            reverse("symptom_tracker:symptom-delete", args=[self.symptom.id])
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(Symptom.objects.filter(profile=self.profile).count(), 0)
