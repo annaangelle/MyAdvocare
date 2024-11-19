@@ -1,6 +1,6 @@
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.shortcuts import get_object_or_404
-from django.urls import reverse, reverse_lazy
+from django.urls import reverse
 from django.views.generic import (
     CreateView,
     DeleteView,
@@ -26,7 +26,7 @@ class UserProfileOwnershipMixin(UserPassesTestMixin):
 class CreateSymptomView(LoginRequiredMixin, UserProfileOwnershipMixin, CreateView):
     model = Symptom
     fields = ["profile", "symptom_type", "symptom_severity", "notes"]
-    success_url = reverse_lazy("symptom_tracker:symptom-list")
+    # success_url = reverse_lazy("symptom_tracker:symptom-list")
     template_name = "symptom_form.html"
 
     def get_form(self, form_class=None):
@@ -70,7 +70,7 @@ class DetailSymptomView(LoginRequiredMixin, UserProfileOwnershipMixin, DetailVie
 class UpdateSymptomView(LoginRequiredMixin, UserProfileOwnershipMixin, UpdateView):
     model = Symptom
     fields = ["symptom_type", "symptom_severity", "notes"]
-    success_url = reverse_lazy("symptom_tracker:symptom-list")
+    # success_url = reverse_lazy("symptom_tracker:symptom-list")
     template_name = "symptom_form.html"
 
     def get_success_url(self):

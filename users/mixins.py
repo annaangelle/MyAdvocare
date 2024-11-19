@@ -1,5 +1,7 @@
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.shortcuts import get_object_or_404, redirect
+from django.urls import reverse
+from django.core.exceptions import PermissionDenied
 
 from medication.models import Medication
 from symptom_tracker.models import Symptom
@@ -13,8 +15,8 @@ class AnonymousUserMixin(UserPassesTestMixin):
         return not self.request.user.is_authenticated
 
     def handle_no_permission(self):
-        # Redirect authenticated users to the profile dashboard
-        return redirect("/user/profile/select/")
+        # Redirect authenticated users to the profile selection page
+        return redirect("users:select-profile")
 
 
 class AuthenticatedUserMixin(LoginRequiredMixin):
@@ -24,17 +26,20 @@ class AuthenticatedUserMixin(LoginRequiredMixin):
 
 
 class ProfileOwnerMixin(UserPassesTestMixin):
-    """Restrict access to views if the user does not own the profile."""
+    """Restrict access to views if the user does not own the profile or medication."""
 
     def test_func(self):
-        profile = get_object_or_404(Profile, id=self.kwargs["pk"])
-        return profile.user == self.request.user  # Assuming `user` is the FK on `Profile`
+        profile = get_object_or_404(Profile, id=self.kwargs["profile_id"])
+        if profile.user != self.request.user:
+            raise PermissionDenied("You do not have access to this profile or medication.")
+        return True
 
     def handle_no_permission(self):
-        return redirect("/user/profile/list/")
+        # Redirect unauthorized users to their profile list
+        return redirect("users:profile_list", user_id=self.request.user.id)
 
+        return redirect("users:profile_list", user_id=self.request.user.id)
 
-# Define other relevant mixins here (e.g., role-based mixins if you have different user roles)
 class MedicationOwnerMixin(UserPassesTestMixin):
     """Restrict access to medication views if the user does not own the profile linked to the medication."""
 
@@ -45,11 +50,11 @@ class MedicationOwnerMixin(UserPassesTestMixin):
     def handle_no_permission(self):
         # Redirect unauthorized users to the medication list for the profile
         profile_id = self.kwargs.get("profile_id")
-        return redirect(f"/user/profile/{profile_id}/medications/")
+        return redirect("medication:dashboard", profile_id=profile_id)
 
 
 class SymptomOwnerMixin(UserPassesTestMixin):
-    """Restrict access to medication views if the user does not own the profile linked to the medication."""
+    """Restrict access to symptom views if the user does not own the profile linked to the symptom."""
 
     def test_func(self):
         symptom = get_object_or_404(Symptom, id=self.kwargs["pk"])
@@ -57,4 +62,5 @@ class SymptomOwnerMixin(UserPassesTestMixin):
 
     def handle_no_permission(self):
         # Redirect unauthorized access to the symptom list for the profile
-        return redirect(f'/user/profile/{self.kwargs["profile_id"]}/symptoms/')
+        profile_id = self.kwargs.get("profile_id")
+        return redirect("symptom:dashboard", profile_id=profile_id)

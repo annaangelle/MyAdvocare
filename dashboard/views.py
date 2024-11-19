@@ -15,6 +15,7 @@ def dashboard(request, user_id, profile_id):
 
     return render(request, 'dashboard/dashboard.html', {'profile': profile})
 
+
 # Symptom tracker view
 def symptom_tracker(request, user_id, profile_id):
     # Retrieve the profile and associated symptoms (or handle case where there are none)

@@ -13,14 +13,14 @@
             <td>{{ medication.date_taken }}</td>
             <td>{{ medication.time_taken }}</td>
             <td>
-                <a href="{% url 'medication:medication-detail' user_id=medication.profile.user.id profile_id=profile_id pk=medication.pk %}">View</a>
-                <a href="{% url 'medication:medication-update' user_id=medication.profile.user.id profile_id=profile_id pk=medication.pk %}">Edit</a>
-                <a href="{% url 'medication:medication-delete' user_id=medication.profile.user.id profile_id=profile_id pk=medication.pk %}">Delete</a>
+                <a href="{% url 'medication:medication-detail' user_id=user_id profile_id=profile_id pk=medication.pk %}">View</a>
+                <a href="{% url 'medication:medication-update' user_id=user_id profile_id=profile_id pk=medication.pk %}">Edit</a>
+                <a href="{% url 'medication:medication-delete' user_id=user_id profile_id=profile_id pk=medication.pk %}">Delete</a>
             </td>
         </tr>
     {% empty %}
         <tr>
-            <td colspan="4">No medications found.</td>
+            <td colspan="4">No medications yet</td>
         </tr>
     {% endfor %}
 </table>
