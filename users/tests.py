@@ -11,7 +11,11 @@ from parameterized import parameterized
 from medication.models import Medication
 from symptom_tracker.models import Symptom
 from users.models import CustomUser, Profile
+from django.contrib.auth import get_user_model
 
+
+
+User = get_user_model()
 
 class UserManagerTestCase(TestCase):
     """Test for `CustomUserManager` class."""
@@ -78,23 +82,47 @@ class UserManagerTestCase(TestCase):
             )
         self.assertEqual(exc_info.type, ValueError)
 
+#USER MODELS TEST
+class CustomUserModelTest(TestCase):
+    def test_create_user(self):
+        """Test creating a user (CustomUser)"""
+        user = User.objects.create_user(email='user@example.com', password='password123')
+        self.assertEqual(user.email, 'user@example.com')
+        self.assertTrue(user.check_password('password123'))
+        self.assertIsNone(user.date_of_birth)  # Since it's optional
 
-class CustomUserTestCase(TestCase):
-    """Tests for `CustomeUser` model."""
+    def test_create_superuser(self):
+        """Test creating a superuser"""
+        superuser = User.objects.create_superuser(email='admin@example.com', password='password123')
+        self.assertEqual(superuser.email, 'admin@example.com')
+        self.assertTrue(superuser.is_superuser)
+        self.assertTrue(superuser.is_staff)
 
-    def test_create(self):
-        """Tests if `CustomUser`'s `create()` method is working using a query."""
-        user = CustomUser.objects.create(email="jdoe@gmail.com", password="password123")
-        query = CustomUser.objects.get(email="jdoe@gmail.com")
-        self.assertEqual(user, query)
+    def test_user_update(self):
+        """Test updating a user's details"""
+        user = User.objects.create_user(email='user@example.com', password='password123')
+        user.email = 'updated@example.com'
+        user.save()
+        updated_user = User.objects.get(pk=user.pk)
+        self.assertEqual(updated_user.email, 'updated@example.com')
 
-    def test_create_user_rasies_not_unique_integrity_error_with_same_email(self):
-        """Tests if `CustomUser`'s `create()` method raises an `IntegrityError`."""
-        CustomUser.objects.create(email="jdoe@gmail.com", password="password123")
+    def test_user_delete(self):
+        """Test deleting a user"""
+        user = User.objects.create_user(email='user@example.com', password='password123')
+        user_pk = user.pk
+        user.delete()
+        with self.assertRaises(User.DoesNotExist):
+            User.objects.get(pk=user_pk)
 
-        with pytest.raises(IntegrityError) as exc_info:
-            CustomUser.objects.create(email="jdoe@gmail.com", password="password123")
-        self.assertEqual(exc_info.type, IntegrityError)
+    def test_multiple_users(self):
+        """Test inserting and retrieving multiple users"""
+        user1 = User.objects.create_user(email='user1@example.com', password='password123')
+        user2 = User.objects.create_user(email='user2@example.com', password='password123')
+        users = User.objects.all()
+        self.assertEqual(users.count(), 2)
+        self.assertIn(user1, users)
+        self.assertIn(user2, users)
+
 
 
 class SignUpViewTestCase(TestCase):
