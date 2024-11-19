@@ -65,16 +65,26 @@ class UserUpdateView(LoginRequiredMixin, UpdateView):
         return redirect('users:user_list')
 
 
-class UserDeleteView(LoginRequiredMixin, DeleteView):
-    model = User
-    template_name = 'users/user_confirm_delete.html'
-    success_url = reverse_lazy('user_list')
+class UserDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
+    model = CustomUser
+    template_name = "users/user_confirm_delete.html"
+    success_url = reverse_lazy("home")  # Redirect to dashboard after deletion
+
+    def delete(self, request, *args, **kwargs):
+        user = self.get_object()
+        messages.success(request, f"User {user.email} has been deleted.")
+        return super().delete(request, *args, **kwargs)
 
     def get_object(self, queryset=None):
         obj = super().get_object(queryset)
         if obj != self.request.user:
             raise Http404("You are not authorized to delete this user.")
         return obj
+
+    def test_func(self):
+        # Ensure the user is deleting their own account
+        user = self.get_object()
+        return self.request.user == user
 
 
 # Profile Views (from users/views.py)
