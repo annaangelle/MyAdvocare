@@ -1,0 +1,24 @@
+<!-- templates/users/select_profile.html -->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="keywords" content="profile selection, user profiles, dashboard, profile management">
+        <meta name="description" content="Select a profile from your user account to manage or view details.">
+        <title>Select Profile</title>
+    </head>
+    <body>
+        <h1>Select a Profile</h1>
+        <form method="post"> <!-- Changed 'POST' to 'post' -->
+            {% csrf_token %}
+            <label for="profile_id">Choose a profile:</label>
+            <select name="profile_id" id="profile_id">
+                {% for profile in profiles %}
+                    <option value="{{ profile.id }}">{{ profile.name }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Select</button>
+        </form>
+    </body>
+</html>

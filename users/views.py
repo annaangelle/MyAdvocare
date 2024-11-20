@@ -1,43 +1,112 @@
-"""Accounts view."""
-
+from django.contrib import messages
+from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import get_object_or_404, redirect, render
-from django.urls import reverse_lazy
-from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.http import Http404
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse, reverse_lazy
+from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
-from users.forms import CustomUserCreationForm, ProfileForm
+from medication.models import Medication  # Assuming needed for medication-related views
+from users.forms import CustomUserChangeForm, CustomUserCreationForm, ProfileForm
 from users.models import CustomUser, Profile
 
-# from .models import CustomUser, Profile
+User = get_user_model()  # Custom user model
+
+# User Views (previously in user/views.py)
+class UserListView(ListView):
+    model = CustomUser
+    template_name = 'users/user_list.html'
+    context_object_name = 'users'
+
+    def get_queryset(self):
+        return User.objects.all()
 
 
-class SignUpView(CreateView):
-    """User registration view."""
+class UserDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
+    model = CustomUser
+    template_name = "users/user_detail.html"
+    context_object_name = "user"
 
+    def test_func(self):
+        # Allow access only if the logged-in user matches the requested user
+        user = self.get_object()
+        return self.request.user == user
+
+    def handle_no_permission(self):
+        # Redirect to user list if unauthorized and add a message
+        messages.warning(self.request, "You are not authorized to view this user.")
+        return redirect(reverse_lazy("users:user_list"))
+
+
+class UserCreateView(LoginRequiredMixin, CreateView):
     model = CustomUser
     form_class = CustomUserCreationForm
-    template_name = "generic_create_update_form.html"
+    template_name = 'users/generic_create_update_template.html'
+    reverse_lazy('users:user_list')
+    extra_context = {'action': 'create'}
+
+
+class UserUpdateView(LoginRequiredMixin, UpdateView):
+    model = CustomUser
+    form_class = CustomUserChangeForm
+    template_name = 'users/generic_create_update_template.html'
+    success_url = reverse_lazy('user_list')
+    extra_context = {'action': 'update'}
+
+    def get_object(self, queryset=None):
+        obj = super().get_object(queryset)
+        if obj != self.request.user:
+            raise Http404("You are not authorized to update this user.")
+        return obj
+    def form_valid(self, form):
+        # Save the form and redirect to the user list page
+        form.save()
+        return redirect('users:user_list')
+
+
+class UserDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
+    model = CustomUser
+    template_name = "users/user_confirm_delete.html"
+    success_url = reverse_lazy("home")  # Redirect to dashboard after deletion
+
+    def delete(self, request, *args, **kwargs):
+        user = self.get_object()
+        messages.success(request, f"User {user.email} has been deleted.")
+        return super().delete(request, *args, **kwargs)
+
+    def get_object(self, queryset=None):
+        obj = super().get_object(queryset)
+        if obj != self.request.user:
+            raise Http404("You are not authorized to delete this user.")
+        return obj
+
+    def test_func(self):
+        # Ensure the user is deleting their own account
+        user = self.get_object()
+        return self.request.user == user
+
+
+# Profile Views (from users/views.py)
+class SignUpView(CreateView):
+    model = CustomUser
+    form_class = CustomUserCreationForm
+    template_name = "users/generic_create_update_form.html"
     success_url = reverse_lazy("login")
     extra_context = {"title_text": "Sign Up", "button_text": "Register"}
 
-from django.urls import reverse
-from .models import Profile
+
 @login_required
 def select_profile(request):
-    """View to select a profile for the logged-in user."""
-    # Retrieve all profiles for the current user
-    # print(f"User: {request.user}")
     user_profiles = Profile.objects.filter(user=request.user)
     if request.method == "POST":
         selected_profile_id = request.POST.get("profile_id")
         return redirect('medication:dashboard', profile_id=selected_profile_id)
     return render(request, 'users/select_profile.html', {'profiles': user_profiles})
 
+
 @login_required
 def use_profile(request, profile_id):
-    """View to set a selected profile as active in the session."""
-    # Ensure the profile belongs to the current user
     profile = get_object_or_404(Profile, id=profile_id, user=request.user)
     request.session["active_profile_id"] = profile.id
     return redirect("dashboard")
@@ -45,126 +114,103 @@ def use_profile(request, profile_id):
 
 @login_required
 def create_profile(request):
-    """Create a new profile for the logged-in user."""
     if request.method == "POST":
         form = ProfileForm(request.POST)
         if form.is_valid():
             profile = form.save(commit=False)
-            profile.user = request.user  # Assign the profile to the logged-in user
+            profile.user = request.user
             profile.save()
             return redirect("users:profile_list")
-            # return redirect("users:select_profile")  # Redirect to profile selection page
     else:
         form = ProfileForm()
-    return render(request, "create_profile.html", {"form": form})
+    return render(request, "users/create_profile.html", {"form": form})
 
 
-# views.py
 class ProfileCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
-    """Create a new profile for the logged-in user."""
-
     model = Profile
     form_class = ProfileForm
-    template_name = "generic_create_update_form.html"
-    success_url = reverse_lazy("users:profile_list", kwargs={"user_id": 1})  # Pass the user_id here dynamically
+    template_name = "users/generic_create_update_form.html"
     extra_context = {"title_text": "Create Profile", "button_text": "Create"}
 
     def test_func(self):
-        return self.request.user.is_authenticated  # Allow only authenticated users
+        return self.request.user.is_authenticated
 
     def handle_no_permission(self):
-        # Redirect to login if user fails the test
         if not self.request.user.is_authenticated:
             return redirect('login')
         return super().handle_no_permission()
 
     def form_valid(self, form):
-        """Set the user for the profile to the currently logged-in user."""
-        form.instance.user = self.request.user  # This links the profile to the logged-in user (CustomUser)
+        form.instance.user = self.request.user
         return super().form_valid(form)
 
     def get_success_url(self):
-        """Override to include the user_id dynamically."""
         return reverse_lazy("users:profile_list", kwargs={"user_id": self.request.user.id})
-
-
 
 
 class ProfileListView(LoginRequiredMixin, ListView):
     model = Profile
-    template_name = 'profile_list.html'
-    def test_func(self):
-        return self.request.user.is_authenticated  # Allow only authenticated users
-
-    def handle_no_permission(self):
-        # Redirect to login if user fails the test
-        if not self.request.user.is_authenticated:
-            return redirect('login')
-        return super().handle_no_permission()
+    template_name = 'users/profile_list.html'
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['profiles'] = Profile.objects.filter(user=self.request.user)  # Ensure profiles are for the logged-in user
+        context['profiles'] = Profile.objects.filter(user=self.request.user)
         return context
 
 
 class ProfileDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
     model = Profile
-    template_name = 'profile_detail.html'  # Assuming you have this template
+    template_name = 'users/profile_detail.html'
+
     def test_func(self):
-        return self.request.user.is_authenticated  # Allow only authenticated users
+        return self.request.user.is_authenticated
 
     def handle_no_permission(self):
-        # Redirect to login if user fails the test
         if not self.request.user.is_authenticated:
             return redirect('login')
         return super().handle_no_permission()
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        # Ensure the user_id is passed if needed for other URLs in the template
         context['user_id'] = self.object.user.id
         return context
 
 
 class ProfileUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
-    """Update an existing profile."""
-
     model = Profile
     form_class = ProfileForm
-    template_name = "generic_create_update_form.html"
-    #success_url = reverse_lazy("users:profile_list")
+    template_name = "users/generic_create_update_form.html"
     extra_context = {"title_text": "Update Profile", "button_text": "Save Changes"}
+
     def test_func(self):
-        return self.request.user.is_authenticated  # Allow only authenticated users
+        return self.request.user.is_authenticated
 
     def handle_no_permission(self):
-        # Redirect to login if user fails the test
         if not self.request.user.is_authenticated:
             return redirect('login')
         return super().handle_no_permission()
 
     def get_success_url(self):
-        # Retrieve the current user and profile object from `self.object`
-        user_id = self.request.user.id
-        profile_id = self.object.id
-        return reverse('users:profile_update', kwargs={'user_id': user_id, 'pk': profile_id})
+        return reverse('users:profile_update', kwargs={'user_id': self.request.user.id, 'pk': self.object.id})
 
 
 class ProfileDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     model = Profile
-    template_name = 'profile_confirm_delete.html'
+    template_name = 'users/profile_confirm_delete.html'
+
     def test_func(self):
-        return self.request.user.is_authenticated  # Allow only authenticated users
+        return self.request.user.is_authenticated and self.get_object().user == self.request.user
 
     def handle_no_permission(self):
-        # Redirect to login if user fails the test
         if not self.request.user.is_authenticated:
             return redirect('login')
         return super().handle_no_permission()
-    
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['user_id'] = self.object.user.id  # Ensure user_id is available
+        context['user_id'] = self.object.user.id
         return context
 
+    # Specify success_url to redirect to the profile list after deletion
+    def get_success_url(self):
+        return reverse_lazy('users:profile_list', kwargs={'user_id': self.request.user.id})

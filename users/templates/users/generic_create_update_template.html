@@ -1,3 +1,6 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
 {% if user.is_authenticated %}
     <h1>{% if action == 'create' %}Create User{% elif action == 'update' %}Update User{% endif %}</h1>
     <form method="post">
@@ -10,4 +13,6 @@
     <a href="{% url 'login' %}">Login</a>
 {% endif %}
 
-<a href="{% url 'user_list' %}">Back to User List</a>
+<a href="{% url 'users:user_list' %}">Back to User List</a>
+
+{% endblock content %}

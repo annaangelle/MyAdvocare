@@ -115,7 +115,8 @@ urlpatterns += [
         ),
         name="password_reset_complete",
     ),
-    path("", include("user.urls")),
+    path("", include("users.urls")),
+
     path("", include("symptom_tracker.urls")),
 ]
 
