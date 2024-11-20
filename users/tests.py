@@ -3,6 +3,8 @@
 from http import HTTPStatus
 
 import pytest
+from django.contrib.auth import get_user_model
+from django.contrib.messages import get_messages
 from django.db.utils import IntegrityError
 from django.test import TestCase
 from django.urls import reverse
@@ -13,6 +15,7 @@ from symptom_tracker.models import Symptom
 from users.models import CustomUser, Profile
 from django.contrib.auth import get_user_model
 
+User = get_user_model()
 
 
 User = get_user_model()
@@ -123,6 +126,82 @@ class CustomUserModelTest(TestCase):
         self.assertIn(user1, users)
         self.assertIn(user2, users)
 
+#USER VIEWS TEST
+class CustomUserViewsTest(TestCase):
+    def setUp(self):
+        """Create test users for use in tests."""
+        self.user1 = User.objects.create_user(email='user1@example.com', password='password123')
+        self.user2 = User.objects.create_user(email='user2@example.com', password='password123')
+        self.url_user_list = reverse('users:user_list')
+        self.url_user_create = reverse('users:user_create')
+        self.url_user_update = reverse('users:user_update', kwargs={'pk': self.user1.pk})
+        self.url_user_delete = reverse('users:user_delete', kwargs={'pk': self.user1.pk})
+
+    def test_user_list_empty(self):
+        """Test user list view with no users"""
+        User.objects.all().delete()  # Remove all users
+        response = self.client.get(self.url_user_list)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "No users found")
+
+    def test_user_list_one_user(self):
+        """Test user list view with one user"""
+        response = self.client.get(self.url_user_list)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, self.user1.email)
+        self.assertNotContains(response, self.user2.email)
+
+    def test_user_list_multiple_users(self):
+        """Test user list view with multiple users"""
+        response = self.client.get(self.url_user_list)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, self.user1.email)
+        self.assertContains(response, self.user2.email)
+
+    def test_user_detail_view_authenticated(self):
+        """Test user detail view for the logged-in user"""
+        self.client.login(email='user1@example.com', password='password123')
+        response = self.client.get(reverse('users:user_detail', kwargs={'pk': self.user1.pk}))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, self.user1.email)
+
+    def test_user_detail_view_not_authorized(self):
+        """Test if a user cannot view another user's detail"""
+        self.client.login(email='user2@example.com', password='password123')
+        response = self.client.get(reverse('users:user_detail', kwargs={'pk': self.user1.pk}))
+        self.assertEqual(response.status_code, 302)  # Redirect to user list
+        messages = list(get_messages(response.wsgi_request))
+        self.assertEqual(str(messages[0]), "You are not authorized to view this user.")
+
+    def test_user_create_view_authenticated(self):
+        """Test the user create view"""
+        self.client.login(email='user1@example.com', password='password123')
+        response = self.client.get(self.url_user_create)
+        self.assertEqual(response.status_code, 200)
+
+        data = {
+        	'email': 'newuser@example.com',
+        	'password1': 'password123',
+        	'password2': 'password123',
+    	}
+        response = self.client.post(self.url_user_create, data)
+        self.assertEqual(response.status_code, 302)
+        self.assertRedirects(response, self.url_user_list)
+
+    def test_user_update_view_authorized(self):
+        """Test user update view for the logged-in user"""
+        self.client.login(email='user1@example.com', password='password123')
+        response = self.client.get(self.url_user_update)
+        self.assertEqual(response.status_code, 200)
+
+    def test_user_delete_view_authorized(self):
+        """Test user delete view for the logged-in user"""
+        self.client.login(email='user1@example.com', password='password123')
+        response = self.client.get(self.url_user_delete)
+        self.assertEqual(response.status_code, 200)
+        response = self.client.post(self.url_user_delete)
+        self.assertRedirects(response, self.url_user_list)
+        self.assertFalse(User.objects.filter(email='user1@example.com').exists())
 
 
 class SignUpViewTestCase(TestCase):
