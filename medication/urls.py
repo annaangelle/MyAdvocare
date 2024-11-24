@@ -15,7 +15,7 @@ app_name = "medication"  # Namespace for URL patterns
 urlpatterns = [
 
     path("user/<int:user_id>/profile/<int:profile_id>/dashboard/",views.DashboardView.as_view(),name="profile-dashboard",),
-    path('user/<int:user_id>/profile/<int:profile_id>/dashboard/', DashboardView.as_view(), name='dashboard-list'),
+    #path('user/<int:user_id>/profile/<int:profile_id>/dashboard/', DashboardView.as_view(), name='dashboard-list'),
 
     path("user/<int:user_id>/profile/<int:profile_id>/dashboard/medications/",views.MedicationListView.as_view(),name="medication-list"),
     path("user/<int:user_id>/profile/<int:profile_id>/dashboard/medications/create/",MedicationCreateView.as_view(),name="medication-create"),
