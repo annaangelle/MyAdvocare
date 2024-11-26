@@ -5,24 +5,25 @@ describe('Medication Delete Test', () => {
     cy.get('input[name="username"]').type('annaangelle03@gmail.com');
     cy.get('input[name="password"]').type('Tla42175');
     cy.get('button[type="submit"]').click();
-
     cy.contains('Anna Angelle').should('be.visible');
+
 
     // Navigate to profile selection and then to the dashboard
     cy.contains('Anna Angelle').click();
-
     cy.contains('View Profile List').click();
     cy.contains('Anna').click();
     cy.visit('/user/1/profile/1/dashboard');
-    cy.get('input[name="username"]').type('annaangelle03@gmail.com');
-    cy.get('input[name="password"]').type('Tla42175');
-    cy.get('button[type="submit"]').click();
+    //cy.get('input[name="username"]').type('annaangelle03@gmail.com');
+    //cy.get('input[name="password"]').type('Tla42175');
+    //cy.get('button[type="submit"]').click();
     //cy.contains('Dashboard').click();
     //cy.url().should('include', '/user/1/profile/1/dashboard');
+
 
     // Navigate to medication tracker
     cy.contains('Medication Tracker').click();
     cy.contains('Add Medication').click();
+
 
     // Create a new medication
     cy.get('input[name="name"]').type('XYZ');
@@ -30,12 +31,13 @@ describe('Medication Delete Test', () => {
     cy.get('input[name="date_taken"]').type('2024-11-23');
     cy.get('input[name="time_taken"]').type('10:30:32');
 
+
     // Select the profile from the dropdown
     cy.get('select[name="profile"]').select('annaangelle03@gmail.com - Anna');
 
+
     // Submit the medication form
     cy.get('button[type="submit"]').click();
-
     cy.contains('Delete').click();
     cy.get('button[type="submit"]').click();
     // Log out
@@ -46,8 +48,6 @@ describe('Medication Delete Test', () => {
     //cy.get('input[name="password"]').type('Tla42175');
     //cy.get('button[type="submit"]').click();
     //cy.contains('annaangelle03@gmail.com').click();
-
     cy.contains('Log out').click();
   });
 });
-
