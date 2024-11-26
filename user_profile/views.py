@@ -61,9 +61,7 @@ class UserProfileUpdateView(LoginRequiredMixin, generic.UpdateView):
             "last_name": self.request.user.last_name,
         }
 
-        context["form"] = forms.UserProfileUpdateForm(
-            instance=user_profile, initial=initial
-        )
+        context["form"] = forms.UserProfileUpdateForm(instance=user_profile, initial=initial)
 
         return context
 

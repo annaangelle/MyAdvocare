@@ -5,16 +5,20 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('symptom_tracker', '0005_alter_symptom_symptom_severity'),
-        ('user_profile', '0002_initial'),
+        ("symptom_tracker", "0005_alter_symptom_symptom_severity"),
+        ("user_profile", "0002_initial"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='symptom',
-            name='user_profile',
-            field=models.ForeignKey(null=True, on_delete=django.db.models.deletion.CASCADE, related_name='symptoms', to='user_profile.userprofile'),
+            model_name="symptom",
+            name="user_profile",
+            field=models.ForeignKey(
+                null=True,
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="symptoms",
+                to="user_profile.userprofile",
+            ),
         ),
     ]

@@ -4,7 +4,14 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 from django.views.generic.edit import CreateView
-from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView, TemplateView
+from django.views.generic import (
+    ListView,
+    DetailView,
+    CreateView,
+    UpdateView,
+    DeleteView,
+    TemplateView,
+)
 from .models import Medication
 from users.models import Profile
 from users.forms import CustomUserCreationForm
@@ -19,9 +26,10 @@ from django.views.generic.edit import CreateView
 
 from django.http import HttpResponseForbidden
 
+
 class UserProfileOwnershipMixin(UserPassesTestMixin):
     def test_func(self):
-        profile_id = self.kwargs.get('profile_id') or self.get_object().profile.id
+        profile_id = self.kwargs.get("profile_id") or self.get_object().profile.id
         try:
             profile = get_object_or_404(Profile, id=profile_id)
         except Profile.DoesNotExist:
@@ -34,7 +42,7 @@ class UserProfileOwnershipMixin(UserPassesTestMixin):
 class MedicationListView(UserProfileOwnershipMixin, LoginRequiredMixin, ListView):
     model = Medication
     template_name = "medication/medication_list.html"
-    login_url = 'users:signup'
+    login_url = "users:signup"
 
     def get_queryset(self):
         user = self.request.user
@@ -56,7 +64,7 @@ class MedicationListView(UserProfileOwnershipMixin, LoginRequiredMixin, ListView
 
 class MedicationDetailView(UserProfileOwnershipMixin, LoginRequiredMixin, DetailView):
     model = Medication
-    template_name = 'medication/medication_detail.html'
+    template_name = "medication/medication_detail.html"
 
     def get_object(self):
         medication = super().get_object()
@@ -81,14 +89,13 @@ class MedicationCreateView(LoginRequiredMixin, UserProfileOwnershipMixin, Create
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
-        kwargs['user'] = self.request.user
+        kwargs["user"] = self.request.user
         return kwargs
 
     def form_valid(self, form):
         profile = get_object_or_404(Profile, id=self.kwargs["profile_id"])
         form.instance.profile = profile
         return super().form_valid(form)
-
 
     def get_context_data(self, **kwargs):
         # Pass user_id and profile_id into context for easier access in the template
@@ -133,6 +140,7 @@ class MedicationUpdateView(LoginRequiredMixin, UserProfileOwnershipMixin, Update
         kwargs["user"] = self.request.user
         return kwargs
 
+
 class MedicationDeleteView(LoginRequiredMixin, UserProfileOwnershipMixin, DeleteView):
     model = Medication
 
@@ -147,11 +155,11 @@ class MedicationDeleteView(LoginRequiredMixin, UserProfileOwnershipMixin, Delete
 
 
 class DashboardView(LoginRequiredMixin, TemplateView):
-    template_name = 'medication/dashboard.html'
+    template_name = "medication/dashboard.html"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        profile_id = self.kwargs['profile_id']
+        profile_id = self.kwargs["profile_id"]
         # Ensure that the profile belongs to the logged-in user
-        context['profile'] = get_object_or_404(Profile, id=profile_id, user=self.request.user)
+        context["profile"] = get_object_or_404(Profile, id=profile_id, user=self.request.user)
         return context

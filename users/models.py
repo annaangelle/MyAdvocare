@@ -3,6 +3,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 from users.managers import CustomUserManager
 
+
 class CustomUser(AbstractUser):
     """A custom User model."""
 
@@ -20,6 +21,7 @@ class CustomUser(AbstractUser):
     def __str__(self) -> str:
         """Represent the user by their email."""
         return self.email
+
 
 class Profile(models.Model):
     """A profile model linked to CustomUser."""

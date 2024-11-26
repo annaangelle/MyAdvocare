@@ -21,25 +21,22 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
+
 # from django.urls import include, path
 from django.urls import include, path
 from django.views.generic import TemplateView
 
-
 urlpatterns = [
     # Admin URL
     path("admin/", admin.site.urls),
-
     # Including app URLs
-    #path('', include('users.urls', namespace='users')),  # Main path for user URLs
-
+    # path('', include('users.urls', namespace='users')),  # Main path for user URLs
     # Other static pages
     path("", TemplateView.as_view(template_name="home.html"), name="home"),
     path("team/", TemplateView.as_view(template_name="team.html"), name="team"),
     path("wireframes/", TemplateView.as_view(template_name="wireframes.html"), name="wireframes"),
     path("", TemplateView.as_view(template_name="medications.html"), name="medication"),
     path("about/", TemplateView.as_view(template_name="about.html"), name="about"),
-
     # User profile app URLs if needed
     path("profile/", include("user_profile.urls")),
 ]
@@ -57,7 +54,8 @@ urlpatterns += [
         "user/",
         include("dashboard.urls"),
     ),
-    path("",
+    path(
+        "",
         include("users.urls"),
     ),
     path(
@@ -77,7 +75,7 @@ urlpatterns += [
         auth_views.LoginView.as_view(template_name="registration/login.html"),
         name="login",
     ),
-    path('login/', auth_views.LoginView.as_view(), name='login'),
+    path("login/", auth_views.LoginView.as_view(), name="login"),
     path(
         "accounts/logout/",
         auth_views.LogoutView.as_view(template_name="registration/logout.html"),
@@ -109,7 +107,6 @@ urlpatterns += [
         ),
         name="password_reset_complete",
     ),
-
     path("", include("symptom_tracker.urls")),
 ]
 

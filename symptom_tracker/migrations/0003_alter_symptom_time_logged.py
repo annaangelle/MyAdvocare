@@ -5,15 +5,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('symptom_tracker', '0002_alter_symptom_symptom_severity'),
+        ("symptom_tracker", "0002_alter_symptom_symptom_severity"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='symptom',
-            name='time_logged',
+            model_name="symptom",
+            name="time_logged",
             field=models.TimeField(default=django.utils.timezone.now),
         ),
     ]
