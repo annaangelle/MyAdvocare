@@ -39,13 +39,13 @@ describe('Medication Delete Test', () => {
     cy.contains('Delete').click();
     cy.get('button[type="submit"]').click();
     // Log out
-    //cy.visit('/user/1/');
-    //cy.contains('annaangelle03@gmail.com').click();
-    cy.visit('http://127.0.0.1:8000/login/');
-    cy.get('input[name="username"]').type('annaangelle03@gmail.com');
-    cy.get('input[name="password"]').type('Tla42175');
-    cy.get('button[type="submit"]').click();
+    cy.visit('/user/1/');
     cy.contains('annaangelle03@gmail.com').click();
+    //cy.visit('http://127.0.0.1:8000/login/');
+    //cy.get('input[name="username"]').type('annaangelle03@gmail.com');
+    //cy.get('input[name="password"]').type('Tla42175');
+    //cy.get('button[type="submit"]').click();
+    //cy.contains('annaangelle03@gmail.com').click();
 
     cy.contains('Log out').click();
   });
