@@ -33,12 +33,6 @@ urlpatterns = [
     # Including app URLs
     #path('', include('users.urls', namespace='users')),  # Main path for user URLs
 
-    # Medication app URLs
-    path('', include('medication.urls')),
-    path('', include('symptom_tracker.urls')),
-    path('', include('users.urls')),
-    path('', include('dashboard.urls')),
-
     # Other static pages
     path("", TemplateView.as_view(template_name="home.html"), name="home"),
     path("team/", TemplateView.as_view(template_name="team.html"), name="team"),
@@ -115,7 +109,6 @@ urlpatterns += [
         ),
         name="password_reset_complete",
     ),
-    path("", include("users.urls")),
 
     path("", include("symptom_tracker.urls")),
 ]
