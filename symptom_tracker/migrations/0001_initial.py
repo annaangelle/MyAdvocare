@@ -5,22 +5,48 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Symptom',
+            name="Symptom",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('symptom_type', models.CharField(choices=[('abdominal_pain', 'Abdominal Pain'), ('anxiety', 'Anxiety'), ('chest_pain', 'Chest Pain'), ('cough', 'Cough'), ('dizziness', 'Dizziness'), ('fatigue', 'Fatigue'), ('fever', 'Fever'), ('headache', 'Headache'), ('insomnia', 'Insomnia'), ('joint_pain', 'Joint Pain'), ('muscle_pain', 'Muscle Pain'), ('nausea', 'Nausea'), ('rash', 'Rash'), ('shortness_of_breath', 'Shortness of Breath'), ('sore_throat', 'Sore Throat'), ('other', 'Other')], max_length=50)),
-                ('symptom_severity', models.IntegerField(default=0)),
-                ('date_logged', models.DateField(default=django.utils.timezone.now)),
-                ('time_logged', models.TimeField(auto_now_add=True)),
-                ('notes', models.TextField(blank=True, null=True)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                (
+                    "symptom_type",
+                    models.CharField(
+                        choices=[
+                            ("abdominal_pain", "Abdominal Pain"),
+                            ("anxiety", "Anxiety"),
+                            ("chest_pain", "Chest Pain"),
+                            ("cough", "Cough"),
+                            ("dizziness", "Dizziness"),
+                            ("fatigue", "Fatigue"),
+                            ("fever", "Fever"),
+                            ("headache", "Headache"),
+                            ("insomnia", "Insomnia"),
+                            ("joint_pain", "Joint Pain"),
+                            ("muscle_pain", "Muscle Pain"),
+                            ("nausea", "Nausea"),
+                            ("rash", "Rash"),
+                            ("shortness_of_breath", "Shortness of Breath"),
+                            ("sore_throat", "Sore Throat"),
+                            ("other", "Other"),
+                        ],
+                        max_length=50,
+                    ),
+                ),
+                ("symptom_severity", models.IntegerField(default=0)),
+                ("date_logged", models.DateField(default=django.utils.timezone.now)),
+                ("time_logged", models.TimeField(auto_now_add=True)),
+                ("notes", models.TextField(blank=True, null=True)),
             ],
         ),
     ]

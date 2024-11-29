@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('users', '0005_customuser_date_of_birth'),
+        ("users", "0005_customuser_date_of_birth"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='customuser',
-            name='username',
+            model_name="customuser",
+            name="username",
             field=models.CharField(max_length=150, null=True, unique=True),
         ),
     ]

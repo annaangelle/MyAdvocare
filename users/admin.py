@@ -4,6 +4,7 @@ from users.forms import CustomUserChangeForm, CustomUserCreationForm
 from users.models import CustomUser
 from .models import Profile
 
+
 class CustomUserAdmin(UserAdmin):
     """Custom User admin view."""
 
@@ -26,7 +27,10 @@ class CustomUserAdmin(UserAdmin):
     )
     fieldsets = (
         (None, {"fields": ("email", "password")}),
-        ("Personal info", {"fields": ("first_name", "last_name", "date_of_birth")}),  # Include date_of_birth
+        (
+            "Personal info",
+            {"fields": ("first_name", "last_name", "date_of_birth")},
+        ),  # Include date_of_birth
         ("Permissions", {"fields": ("is_staff", "is_active")}),
     )
     add_fieldsets = (
@@ -47,6 +51,7 @@ class CustomUserAdmin(UserAdmin):
     )
     search_fields = ("email",)
     ordering = ("email",)
+
 
 admin.site.register(CustomUser, CustomUserAdmin)
 admin.site.register(Profile)

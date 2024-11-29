@@ -5,23 +5,35 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = [
-        ('users', '0004_delete_medication'),
+        ("users", "0004_delete_medication"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='Medication',
+            name="Medication",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('name', models.CharField(max_length=100)),
-                ('dosage', models.CharField(max_length=50)),
-                ('date_taken', models.DateField()),
-                ('time_taken', models.TimeField()),
-                ('profile', models.ForeignKey(null=True, on_delete=django.db.models.deletion.CASCADE, related_name='medications', to='users.profile')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                ("name", models.CharField(max_length=100)),
+                ("dosage", models.CharField(max_length=50)),
+                ("date_taken", models.DateField()),
+                ("time_taken", models.TimeField()),
+                (
+                    "profile",
+                    models.ForeignKey(
+                        null=True,
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="medications",
+                        to="users.profile",
+                    ),
+                ),
             ],
         ),
     ]

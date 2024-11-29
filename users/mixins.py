@@ -40,6 +40,7 @@ class ProfileOwnerMixin(UserPassesTestMixin):
 
         return redirect("users:profile_list", user_id=self.request.user.id)
 
+
 class MedicationOwnerMixin(UserPassesTestMixin):
     """Restrict access to medication views if the user does not own the profile linked to the medication."""
 

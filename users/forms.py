@@ -11,21 +11,34 @@ class CustomUserCreationForm(UserCreationForm):
 
     class Meta:
         """Meta class."""
+
         model = CustomUser
-        fields = ("first_name", "last_name", "email", "username", "password1", "password2", "date_of_birth")
+        fields = (
+            "first_name",
+            "last_name",
+            "email",
+            "username",
+            "password1",
+            "password2",
+            "date_of_birth",
+        )
+
 
 class CustomUserChangeForm(UserChangeForm):
     """User profile change view."""
 
     class Meta:
         """Meta class."""
+
         model = CustomUser
         fields = ("first_name", "last_name", "email", "username", "date_of_birth")
+
 
 class ProfileForm(forms.ModelForm):
     """Form for creating and updating Profile objects."""
 
     class Meta:
         """Meta class."""
+
         model = Profile
         fields = ["profile_name"]
