@@ -1,5 +1,6 @@
 from django.urls import include, path
 
+from dashboard import views
 from users import views
 
 app_name = "users"

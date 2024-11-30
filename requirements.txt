@@ -19,3 +19,4 @@ pytest-django
 pytest-cov
 Pillow
 ruff
+requests>=2.32.3
