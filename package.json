@@ -1,6 +1,6 @@
 {
     "devDependencies": {
-        "cypress": "^11.2.0"
+        "cypress": "^13.16.0"
     },
     "dependencies": {
         "@google/generative-ai": "^0.21.0",
