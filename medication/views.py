@@ -1,30 +1,22 @@
-from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
-from django.shortcuts import get_object_or_404, redirect, render
+from django.core.exceptions import PermissionDenied
+from django.http import HttpResponseForbidden
+from django.shortcuts import get_object_or_404
 from django.urls import reverse
-from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
-from django.views.generic.edit import CreateView
 from django.views.generic import (
-    ListView,
-    DetailView,
     CreateView,
-    UpdateView,
     DeleteView,
+    DetailView,
+    ListView,
     TemplateView,
+    UpdateView,
 )
-from .models import Medication
+from django.views.generic.edit import CreateView
+
 from users.models import Profile
-from users.forms import CustomUserCreationForm
-from django.views.generic import UpdateView
-from django.urls import reverse_lazy, reverse
+
 from .forms import MedicationForm  # Import your form
 from .models import Medication
-from django.core.exceptions import PermissionDenied
-
-from django.views.generic.edit import CreateView
-
-
-from django.http import HttpResponseForbidden
 
 
 class UserProfileOwnershipMixin(UserPassesTestMixin):
