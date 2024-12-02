@@ -253,7 +253,9 @@ class SymptomViewsTests(TestCase):
         )
         response = self.client.get(list_url)
 
-        # Ensure the symptom appears in the list (you might check for the symptom's name or a specific part of the page)
+        # Ensure the symptom appears in the list (you might check for the symptom's name or a
+        # specific part of the page)
+
         self.assertContains(
             response, symptom.symptom_type
         )  # This checks if "Fatigue" is in the response body
