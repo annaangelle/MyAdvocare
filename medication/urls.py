@@ -1,13 +1,12 @@
-from django.urls import path
+from django.urls import path  # noqa: D100
+
 from medication import views
-from dashboard.views import dashboard
+
 from .views import (
     MedicationCreateView,
     MedicationDeleteView,
     MedicationDetailView,
     MedicationUpdateView,
-    DashboardView,
-    MedicationListView,
 )
 
 app_name = "medication"  # Namespace for URL patterns
@@ -18,7 +17,6 @@ urlpatterns = [
         views.DashboardView.as_view(),
         name="profile-dashboard",
     ),
-    # path('user/<int:user_id>/profile/<int:profile_id>/dashboard/', DashboardView.as_view(), name='dashboard-list'),
     path(
         "user/<int:user_id>/profile/<int:profile_id>/dashboard/medications/",
         views.MedicationListView.as_view(),
@@ -49,7 +47,8 @@ urlpatterns = [
     # path('<int:pk>/', views.MedicationDetailView.as_view(), name='medication-detail'),
     # path('medication/<int:pk>/', views.MedicationDetailView.as_view(), name='medication-detail'),
     # Add other paths for medication actions (list, create, update, delete) here
-    # path('user/<int:user_id>/profile/<int:profile_id>/dashboard/medication/', MedicationListView.as_view(), name='medication-list'),
+    # path('user/<int:user_id>/profile/<int:profile_id>/dashboard/medication/',
+    #   MedicationListView.as_view(), name='medication-list'),
     path(
         "user/<int:user_id>/profile/<int:profile_id>/dashboard/medications/",
         views.MedicationListView.as_view(),
