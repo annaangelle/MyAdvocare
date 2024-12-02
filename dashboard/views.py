@@ -1,10 +1,13 @@
-from django.shortcuts import render, get_object_or_404
-from django.http import HttpResponseForbidden
-from .models import Profile
-from symptom_tracker.models import Symptom
-from medication.models import Medication
-
 from django.contrib.auth.decorators import login_required
+from django.http import HttpResponseForbidden
+from django.shortcuts import get_object_or_404, render
+from django.views.generic.edit import CreateView
+
+from medication.models import Medication
+from symptom_tracker.models import Symptom
+from users.models import Profile
+
+from .models import Profile
 
 
 @login_required
@@ -54,9 +57,6 @@ def medication_tracker(request, user_id, profile_id):
     )
 
 
-from django.views.generic.edit import CreateView
-from symptom_tracker.models import Symptom
-from users.models import Profile
 
 
 class CreateSymptomView(CreateView):
