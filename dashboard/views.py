@@ -19,7 +19,6 @@ def dashboard(request, user_id, profile_id):
 
     return render(request, "dashboard/dashboard.html", {"profile": profile})
 
-
 # Symptom tracker view
 def symptom_tracker(request, user_id, profile_id):
     # Retrieve the profile and associated symptoms (or handle case where there are none)
@@ -36,10 +35,6 @@ def symptom_tracker(request, user_id, profile_id):
         },
     )
 
-
-# Medication tracker view
-
-
 def medication_tracker(request, user_id, profile_id):
     profile = get_object_or_404(Profile, id=profile_id, user_id=user_id)
 
@@ -55,9 +50,6 @@ def medication_tracker(request, user_id, profile_id):
             "profile_id": profile_id,
         },
     )
-
-
-
 
 class CreateSymptomView(CreateView):
     model = Symptom
