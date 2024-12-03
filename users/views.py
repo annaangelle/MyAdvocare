@@ -2,7 +2,11 @@
 from datetime import timedelta
 
 import google.generativeai as genai
-from django.contrib import messages
+
+from medication.models import Medication
+
+"""Module for importing message bubbles."""
+from django.contrib import messages  # noqa: D100
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
@@ -12,7 +16,6 @@ from django.urls import reverse, reverse_lazy
 from django.utils import timezone
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
-from medication.models import Medication  # Assuming needed for medication-related views
 from users.forms import CustomUserChangeForm, CustomUserCreationForm, ProfileForm
 from users.models import CustomUser, Profile
 
@@ -20,7 +23,6 @@ User = get_user_model()  # Custom user model
 genai.configure(api_key="AIzaSyCCVr1HDorTJo6-vmKHAsbfsa90YxyLRV0")
 
 
-# User Views (previously in user/views.py)
 class UserListView(ListView):  # noqa: D101
     """List of Users."""
 

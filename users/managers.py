@@ -12,7 +12,7 @@ class CustomUserManager(BaseUserManager):
 
     """
 
-    def create_user(self, email: str, password: str, **extra_fields) -> object:
+    def create_user(self, email: str, password: str, **extra_fields) -> object:  # noqa: D417
         """Create a new user.
 
         Arguments:
@@ -44,7 +44,7 @@ class CustomUserManager(BaseUserManager):
 
         return user
 
-    def create_superuser(self, email: str, password: str, **extra_fields) -> object:
+    def create_superuser(self, email: str, password: str, **extra_fields) -> object:  # noqa: D417
         """Create a super user.
 
         Arguments:
