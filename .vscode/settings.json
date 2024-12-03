@@ -117,5 +117,10 @@
     ],
     "ruff.format.args": [
         "--line-length=100",
+    ],
+    "cSpell.words": [
+        "Asbfsa",
+        "genai",
+        "generativeai"
     ]
 }

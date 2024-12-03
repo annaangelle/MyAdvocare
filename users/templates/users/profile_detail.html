@@ -1,9 +1,85 @@
 {% extends "base_generic.html" %}
-{% block content %}
-    <h2>{{ profile.profile_name }}</h2>
-    <p>Owner: {{ profile.user.email }}</p>
-    <a href="{% url 'users:profile_update' user_id=user.id pk=profile.id %}">Edit</a>
-    <a href="{% url 'users:profile_delete' user_id=user.id pk=profile.id %}">Delete</a>
-    <a href="{% url 'users:profile_list' user_id=profile.user.id %}">Back to Profile List</a>
 
+{% block content %}
+  <h1>Profile Details: {{ profile.profile_name }}</h1>
+
+  <!-- Profile summary bubble -->
+  <div class="profile-summary-container">
+    <h2>Symptoms Overview</h2>
+
+    <h3>Last 7 Days</h3>
+<ul>
+    {% for symptom in symptoms_last_7_days %}
+        <li>{{ symptom.symptom_type }} ({{ symptom.date_logged }})</li>
+    {% empty %}
+        <li>No symptoms logged in the last 7 days.</li>
+    {% endfor %}
+</ul>
+
+<h3>Last 30 Days</h3>
+<ul>
+    {% for symptom in symptoms_last_30_days %}
+        <li>{{ symptom.symptom_type }} ({{ symptom.date_logged }})</li>
+    {% empty %}
+        <li>No symptoms logged in the last 30 days.</li>
+    {% endfor %}
+</ul>
+
+    <h2>AI-Generated Summary</h2>
+    <p>{{ ai_summary }}</p>
+
+    <!-- Links to log symptoms and medications -->
+    <div>
+      <p><a href="{% url 'symptom_tracker:create-symptom' profile.user_id profile.id %}">Log Symptoms</a></p>
+      <p><a href="{% url 'medication:medication-create' profile.user_id profile.id %}">Log Medications</a></p>
+    </div>
+  </div>
+
+  <!-- CSS for styling -->
+  <style>
+    /* Profile summary bubble styles */
+    .profile-summary-container {
+      position: relative;
+      margin-top: 20px; /* Space below profile title */
+      width: 100%;
+      max-width: 800px;
+      background-color: #b3a0d6; /* Pastel purple */
+      color: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+      margin-left: auto;
+      margin-right: auto;
+      z-index: 1000;
+      overflow-y: auto;
+    }
+
+    .profile-summary-container h2,
+    .profile-summary-container h3 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    /* List and paragraph styles */
+    .profile-summary-container ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .profile-summary-container li {
+      margin-bottom: 5px;
+    }
+
+    .profile-summary-container p {
+      font-size: 16px;
+      margin-top: 15px;
+      line-height: 1.5;
+    }
+
+    .profile-summary-container a {
+      color: #fff;
+      text-decoration: underline;
+    }
+  </style>
 {% endblock content %}
