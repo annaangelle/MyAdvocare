@@ -5,7 +5,6 @@ from http import HTTPStatus
 import pytest
 from django.contrib.auth import get_user_model
 from django.contrib.messages import get_messages
-from django.db.utils import IntegrityError
 from django.test import TestCase
 from django.urls import reverse
 from parameterized import parameterized
@@ -13,7 +12,6 @@ from parameterized import parameterized
 from medication.models import Medication
 from symptom_tracker.models import Symptom
 from users.models import CustomUser, Profile
-from django.contrib.auth import get_user_model
 
 User = get_user_model()
 
@@ -89,22 +87,24 @@ class UserManagerTestCase(TestCase):
 
 # USER MODELS TEST
 class CustomUserModelTest(TestCase):
+    """Testing the Custom User Model."""
+
     def test_create_user(self):
-        """Test creating a user (CustomUser)"""
+        """Test creating a user (CustomUser)."""
         user = User.objects.create_user(email="user@example.com", password="password123")
         self.assertEqual(user.email, "user@example.com")
         self.assertTrue(user.check_password("password123"))
         self.assertIsNone(user.date_of_birth)  # Since it's optional
 
     def test_create_superuser(self):
-        """Test creating a superuser"""
+        """Test creating a superuser."""
         superuser = User.objects.create_superuser(email="admin@example.com", password="password123")
         self.assertEqual(superuser.email, "admin@example.com")
         self.assertTrue(superuser.is_superuser)
         self.assertTrue(superuser.is_staff)
 
     def test_user_update(self):
-        """Test updating a user's details"""
+        """Test updating a user's details."""
         user = User.objects.create_user(email="user@example.com", password="password123")
         user.email = "updated@example.com"
         user.save()
@@ -112,7 +112,7 @@ class CustomUserModelTest(TestCase):
         self.assertEqual(updated_user.email, "updated@example.com")
 
     def test_user_delete(self):
-        """Test deleting a user"""
+        """Test deleting a user."""
         user = User.objects.create_user(email="user@example.com", password="password123")
         user_pk = user.pk
         user.delete()
@@ -120,7 +120,7 @@ class CustomUserModelTest(TestCase):
             User.objects.get(pk=user_pk)
 
     def test_multiple_users(self):
-        """Test inserting and retrieving multiple users"""
+        """Test inserting and retrieving multiple users."""
         user1 = User.objects.create_user(email="user1@example.com", password="password123")
         user2 = User.objects.create_user(email="user2@example.com", password="password123")
         users = User.objects.all()
@@ -131,6 +131,8 @@ class CustomUserModelTest(TestCase):
 
 # USER VIEWS TEST
 class CustomUserViewsTest(TestCase):
+    """Testing custom user views."""
+
     def setUp(self):
         """Create test users for use in tests."""
         self.user1 = User.objects.create_user(email="user1@example.com", password="password123")
@@ -141,35 +143,35 @@ class CustomUserViewsTest(TestCase):
         self.url_user_delete = reverse("users:user_delete", kwargs={"pk": self.user1.pk})
 
     def test_user_list_empty(self):
-        """Test user list view with no users"""
+        """Test user list view with no users."""
         User.objects.all().delete()  # Remove all users
         response = self.client.get(self.url_user_list)
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "No users found")
 
     def test_user_list_one_user(self):
-        """Test user list view with one user"""
+        """Test user list view with one user."""
         response = self.client.get(self.url_user_list)
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, self.user1.email)
         self.assertNotContains(response, self.user2.email)
 
     def test_user_list_multiple_users(self):
-        """Test user list view with multiple users"""
+        """Test user list view with multiple users."""
         response = self.client.get(self.url_user_list)
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, self.user1.email)
         self.assertContains(response, self.user2.email)
 
     def test_user_detail_view_authenticated(self):
-        """Test user detail view for the logged-in user"""
+        """Test user detail view for the logged-in user."""
         self.client.login(email="user1@example.com", password="password123")
         response = self.client.get(reverse("users:user_detail", kwargs={"pk": self.user1.pk}))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, self.user1.email)
 
     def test_user_detail_view_not_authorized(self):
-        """Test if a user cannot view another user's detail"""
+        """Test if a user cannot view another user's detail."""
         self.client.login(email="user2@example.com", password="password123")
         response = self.client.get(reverse("users:user_detail", kwargs={"pk": self.user1.pk}))
         self.assertEqual(response.status_code, 302)  # Redirect to user list
@@ -177,7 +179,7 @@ class CustomUserViewsTest(TestCase):
         self.assertEqual(str(messages[0]), "You are not authorized to view this user.")
 
     def test_user_create_view_authenticated(self):
-        """Test the user create view"""
+        """Test the user create view."""
         self.client.login(email="user1@example.com", password="password123")
         response = self.client.get(self.url_user_create)
         self.assertEqual(response.status_code, 200)
@@ -192,13 +194,13 @@ class CustomUserViewsTest(TestCase):
         self.assertRedirects(response, self.url_user_list)
 
     def test_user_update_view_authorized(self):
-        """Test user update view for the logged-in user"""
+        """Test user update view for the logged-in user."""
         self.client.login(email="user1@example.com", password="password123")
         response = self.client.get(self.url_user_update)
         self.assertEqual(response.status_code, 200)
 
     def test_user_delete_view_authorized(self):
-        """Test user delete view for the logged-in user"""
+        """Test user delete view for the logged-in user."""
         self.client.login(email="user1@example.com", password="password123")
         response = self.client.get(self.url_user_delete)
         self.assertEqual(response.status_code, 200)
@@ -292,6 +294,7 @@ class ProfileModelTestCase(TestCase):
     """Tests for `Profile` model."""
 
     def setUp(self):
+        """Set profile test case."""
         self.user = CustomUser.objects.create_user(
             email="user1@example.com", password="password123"
         )
@@ -319,6 +322,7 @@ class MedicationModelTestCase(TestCase):
     """Tests for `Medication` model."""
 
     def setUp(self):
+        """Set up Medication test."""
         self.user = CustomUser.objects.create_user(
             email="user1@example.com", password="password123"
         )
@@ -346,6 +350,7 @@ class SymptomModelTestCase(TestCase):
     """Tests for `Symptom` model."""
 
     def setUp(self):
+        """Set up symptom test."""
         self.user = CustomUser.objects.create_user(
             email="user1@example.com", password="password123"
         )
@@ -373,6 +378,7 @@ class ProfileViewTestCase(TestCase):
     """Tests for Profile views with RBAC."""
 
     def setUp(self):
+        """Set up profile view test."""
         self.user = CustomUser.objects.create_user(
             email="user1@example.com", password="password123"
         )
@@ -432,6 +438,7 @@ class MedicationViewTestCase(TestCase):
     """Tests for Medication views with RBAC."""
 
     def setUp(self):
+        """Set up medication views test."""
         self.user = CustomUser.objects.create_user(
             email="user1@example.com", password="password123"
         )
@@ -498,6 +505,7 @@ class SymptomViewTestCase(TestCase):
     """Tests for Symptom views with RBAC."""
 
     def setUp(self):
+        """Set up symptom views test."""
         self.user = CustomUser.objects.create_user(
             email="user1@example.com", password="password123"
         )

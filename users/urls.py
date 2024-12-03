@@ -1,4 +1,5 @@
-from django.urls import include, path
+"""Module for designating urls."""
+from django.urls import include, path  # noqa: D100
 
 from users import views
 
