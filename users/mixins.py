@@ -15,7 +15,6 @@ class AnonymousUserMixin(UserPassesTestMixin):
         """User not authenticated."""
         return not self.request.user.is_authenticated
 
-
     def handle_no_permission(self):
         """Redirect to profile selection."""
         # Redirect authenticated users to the profile selection page
@@ -38,7 +37,6 @@ class ProfileOwnerMixin(UserPassesTestMixin):
             raise PermissionDenied("You do not have access to this profile or medication.")
         return True
 
-
     def handle_no_permission(self):
         """Redirect to profile list."""
         # Redirect unauthorized users to their profile list
@@ -51,7 +49,6 @@ class MedicationOwnerMixin(UserPassesTestMixin):
         """Test medication permission."""
         medication = get_object_or_404(Medication, id=self.kwargs["pk"])
         return medication.profile.user == self.request.user
-
 
     def handle_no_permission(self):
         """Redirect to medication dashboard."""
@@ -67,7 +64,6 @@ class SymptomOwnerMixin(UserPassesTestMixin):
         """Check symptom permission."""
         symptom = get_object_or_404(Symptom, id=self.kwargs["pk"])
         return symptom.profile.user == self.request.user
-
 
     def handle_no_permission(self):
         """Redirect to symptom dashboard."""

@@ -38,7 +38,6 @@ class UserDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailView):  # no
         user = self.get_object()
         return self.request.user == user
 
-
     def handle_no_permission(self):  # noqa: D102
         # Redirect to user list if unauthorized and add a message
         messages.warning(self.request, "You are not authorized to view this user.")
@@ -70,7 +69,6 @@ class UserUpdateView(LoginRequiredMixin, UpdateView):  # noqa: D101
             raise Http404("You are not authorized to update this user.")
         return obj
 
-
     def form_valid(self, form):
         """Save form and redirect to user list page."""
         # Save the form and redirect to the user list page
@@ -85,19 +83,16 @@ class UserDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):  # no
     template_name = "users/user_confirm_delete.html"
     success_url = reverse_lazy("home")  # Redirect to dashboard after deletion
 
-
     def delete(self, request, *args, **kwargs):  # noqa: D102
         user = self.get_object()
         messages.success(request, f"User {user.email} has been deleted.")
         return super().delete(request, *args, **kwargs)
-
 
     def get_object(self, queryset=None):  # noqa: D102
         obj = super().get_object(queryset)
         if obj != self.request.user:
             raise Http404("You are not authorized to delete this user.")
         return obj
-
 
     def test_func(self):  # noqa: D102
         # Ensure the user is deleting their own account
@@ -161,19 +156,16 @@ class ProfileCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
         """Test if user is authenticated."""
         return self.request.user.is_authenticated
 
-
     def handle_no_permission(self):
         """Redirect to login page."""
         if not self.request.user.is_authenticated:
             return redirect("login")
         return super().handle_no_permission()
 
-
     def form_valid(self, form):
         """Verify if correct user."""
         form.instance.user = self.request.user
         return super().form_valid(form)
-
 
     def get_success_url(self):
         """Direct to list of profiles."""
@@ -192,6 +184,7 @@ class ProfileListView(LoginRequiredMixin, ListView):
         context["profiles"] = Profile.objects.filter(user=self.request.user)
         return context
 
+
 class ProfileDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
     """Profile detail."""
 
@@ -202,13 +195,11 @@ class ProfileDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
         """Check of user is authenticated."""
         return self.request.user.is_authenticated
 
-
     def handle_no_permission(self):
         """Redirect to login page."""
         if not self.request.user.is_authenticated:
             return redirect("login")
         return super().handle_no_permission()
-
 
     def get_context_data(self, **kwargs):
         """Get context data."""
@@ -229,13 +220,11 @@ class ProfileUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
         """Check if user is authenticated."""
         return self.request.user.is_authenticated
 
-
     def handle_no_permission(self):
         """Redirect to login page."""
         if not self.request.user.is_authenticated:
             return redirect("login")
         return super().handle_no_permission()
-
 
     def get_success_url(self):
         """Go to update profile page."""
@@ -254,20 +243,17 @@ class ProfileDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
         """Check if user is authenticated."""
         return self.request.user.is_authenticated and self.get_object().user == self.request.user
 
-
     def handle_no_permission(self):
         """Redirect to login."""
         if not self.request.user.is_authenticated:
             return redirect("login")
         return super().handle_no_permission()
 
-
     def get_context_data(self, **kwargs):
         """Get context."""
         context = super().get_context_data(**kwargs)
         context["user_id"] = self.object.user.id
         return context
-
 
     # Specify success_url to redirect to the profile list after deletion
     def get_success_url(self):
