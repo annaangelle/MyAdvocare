@@ -43,7 +43,8 @@ urlpatterns = [
     path("user/<int:pk>/", views.UserDetailView.as_view(), name="user_detail"),  # User detail
     path(
         "user/<int:pk>/update/", views.UserUpdateView.as_view(), name="user_update"
-    ),  # User update
+    ),
+# User update
     path(
         "user/<int:pk>/delete/", views.UserDeleteView.as_view(), name="user_delete"
     ),  # User deletion
