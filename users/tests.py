@@ -384,7 +384,6 @@ class SymptomModelTestCase(TestCase):
         # POST request with valid data
         response = self.client.post(url, valid_data)
 
-
         # self.assertEqual(self.symptom.profile, self.profile)
         # self.assertEqual(self.symptom.symptom_type, "headache")
 
