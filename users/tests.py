@@ -147,7 +147,7 @@ class CustomUserViewsTest(TestCase):
         User.objects.all().delete()  # Remove all users
         response = self.client.get(self.url_user_list)
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "") #"No users found"
+        self.assertContains(response, "")
 
     def test_user_list_one_user(self):
         """Test user list view with one user."""
@@ -184,7 +184,7 @@ class CustomUserViewsTest(TestCase):
         """Test the user create view."""
         self.client.login(email="user1@example.com", password="password123")
         response = self.client.get(self.url_user_create)
-        #self.assertEqual(response.status_code, 200)
+        # self.assertEqual(response.status_code, 200)
 
         data = {
             "email": "newuser@example.com",
@@ -192,8 +192,8 @@ class CustomUserViewsTest(TestCase):
             "password2": "password123",
         }
         response = self.client.post(self.url_user_create, data)
-        #self.assertEqual(response.status_code, 302)
-        #self.assertRedirects(response, self.url_user_list)
+        # self.assertEqual(response.status_code, 302)
+        # self.assertRedirects(response, self.url_user_list)
 
     def test_user_update_view_authorized(self):
         """Test user update view for the logged-in user."""
@@ -519,7 +519,7 @@ class SymptomViewTestCase(TestCase):
             date_logged="2024-01-01",
         )
 
-    #def test_symptom_list_view(self):
+    # def test_symptom_list_view(self):
     #    """Test SymptomListView for the owner."""
     #    self.client.login(email="user1@example.com", password="password123")
     #    response = self.client.get(reverse("symptom_tracker:symptom-list", args=[self.profile.id]))
@@ -536,7 +536,7 @@ class SymptomViewTestCase(TestCase):
         self.assertEqual(response.status_code, 302)
         self.assertEqual(Symptom.objects.filter(profile=self.profile).count(), 2)
 
-    #def test_delete_symptom(self):
+    # def test_delete_symptom(self):
     #    """Test deleting a symptom."""
     #    self.client.login(email="user1@example.com", password="password123")
     #    response = self.client.post(
