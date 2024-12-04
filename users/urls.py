@@ -44,7 +44,6 @@ urlpatterns = [
     path(
         "user/<int:pk>/update/", views.UserUpdateView.as_view(), name="user_update"
     ),
-# User update
     path(
         "user/<int:pk>/delete/", views.UserDeleteView.as_view(), name="user_delete"
     ),  # User deletion
