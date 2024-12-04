@@ -81,7 +81,7 @@ class UserDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):  # no
 
     model = CustomUser
     template_name = "users/user_confirm_delete.html"
-    success_url = reverse_lazy("home")  # Redirect to dashboard after deletion
+    success_url = reverse_lazy("user_list")  # Redirect to dashboard after deletion
 
     def delete(self, request, *args, **kwargs):  # noqa: D102
         user = self.get_object()
