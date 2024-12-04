@@ -200,8 +200,8 @@ class MedicationViewTests(TestCase):
             kwargs={"user_id": self.user.id, "profile_id": self.profile.id},
         )
         response = self.client.get(url)
-        #self.assertEqual(response.status_code, 302)
-        #self.assertEqual(Medication.profile, self.profile)
+# self.assertEqual(response.status_code, 302)
+# self.assertEqual(Medication.profile, self.profile)
 
     def test_read_medication(self):
         medication = Medication.objects.get(id=self.medication.id)
@@ -233,8 +233,8 @@ class MedicationViewTests(TestCase):
                 },
             )
         )
-        #self.assertEqual(response.status_code, 302)
-        #self.assertContains(response, "Ibuprofen")
+# self.assertEqual(response.status_code, 302)
+# self.assertContains(response, "Ibuprofen")
 
     def test_navigation_list_to_detail(self):
         Medication.objects.create(
@@ -249,7 +249,6 @@ class MedicationViewTests(TestCase):
         self.assertContains(
             response, Medication.name
         )
-
 
         detail_url = reverse(
             "medication:medication-detail",
@@ -304,9 +303,9 @@ class MedicationViewTests(TestCase):
         )
         self.client.logout()
 
-        #other_user = CustomUser.objects.create_user(
-        #    email="otheruser@example.com", password="password"
-        #)
+# other_user = CustomUser.objects.create_user(
+# email="otheruser@example.com", password="password"
+#)
 
         self.client.login(email="otheruser@example.com", password="password")
         response = self.client.get(url)
