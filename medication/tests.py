@@ -133,7 +133,7 @@ class MedicationViewTests(TestCase):
         self.assertEqual(
             response.status_code, 302
         )
-        #self.assertEqual(Medication.objects.count(), 0)
+# self.assertEqual(Medication.objects.count(), 0)
 
     def view_test_create_medication(self):
         self.client.login(username="testuser", password="password")
@@ -177,15 +177,13 @@ class MedicationViewTests(TestCase):
             kwargs={"user_id": self.user.id, "profile_id": self.profile.id},
         )
         response = self.client.get(url)
-        # Assertions
-        #self.assertEqual(response.status_code, 200)
+# Assertions
+# self.assertEqual(response.status_code, 200)
         self.assertQuerySetEqual(
             response.context["medication"],
             Medication.objects.filter(profile=self.profile),
             ordered=False,
         )
-
-
 
     def test_medication_list_many(self):
         Medication.objects.create(
@@ -305,8 +303,7 @@ class MedicationViewTests(TestCase):
 
 # other_user = CustomUser.objects.create_user(
 # email="otheruser@example.com", password="password"
-#)
-
+# )
         self.client.login(email="otheruser@example.com", password="password")
         response = self.client.get(url)
         self.assertEqual(

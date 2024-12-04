@@ -38,7 +38,6 @@ urlpatterns = [
         name="profile_detail",
     ),
     # User-related views
-# path("/", views.UserListView.as_view(), name="user_list"),  # User list
     path("user/list/", views.UserListView.as_view(), name="user_list"),  # User list
     path("user/create/", views.UserCreateView.as_view(), name="user_create"),  # User creation
     path("user/<int:pk>/", views.UserDetailView.as_view(), name="user_detail"),  # User detail
