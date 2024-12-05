@@ -61,7 +61,6 @@ django-tests:
         - coverage run manage.py test -v2
         - coverage xml
         - coverage report
-        - python manage.py test || true
 
     coverage: '/TOTAL.*\s+(\d+%)$/'
     artifacts:
