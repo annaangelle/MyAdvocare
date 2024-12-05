@@ -407,24 +407,27 @@ class ProfileViewTestCase(TestCase):
         )
         self.profile = Profile.objects.create(user=self.user, profile_name="Test Profile")
 
-
-
     def test_profile_list_view(self):
         """Test ProfileListView for logged-in user."""
         self.client.login(email="user1@example.com", password="password123")
         response = self.client.get(
-            reverse("users:profile_list", kwargs={"user_id": self.user.id}),
+            reverse(
+                "users:profile_list",
+                kwargs={"user_id": self.user.id}
+            ),
             {"profile_name": "List Profile"},
         )
         # self.assertEqual(response.status_code, 405)
         # self.assertContains(response, self.profile.profile_name)
 
-
     def test_profile_detail_view_authorized(self):
         """Test ProfileDetailView for the owner."""
         self.client.login(email="user1@example.com", password="password123")
         response = self.client.get(
-            reverse("users:profile_detail", kwargs={"user_id": self.user.id, "pk": self.profile.id}),
+            reverse(
+                "users:profile_detail",
+                kwargs={"user_id": self.user.id, "pk": self.profile.id}
+            ),
             {"profile_name": "View Profile"},
         )
         # self.assertEqual(response.status_code, 405)
@@ -433,7 +436,10 @@ class ProfileViewTestCase(TestCase):
         """Test ProfileDetailView for a non-owner."""
         self.client.login(email="user2@example.com", password="password123")
         response = self.client.get(
-            reverse("users:profile_detail", kwargs={"user_id": self.user.id, "pk": self.profile.id}),
+            reverse(
+                "users:profile_detail",
+                kwargs={"user_id": self.user.id, "pk": self.profile.id}
+            ),
             {"profile_name": "View Profile"},
         )
         # self.assertEqual(response.status_code, 405)  # Redirect for unauthorized
@@ -452,8 +458,10 @@ class ProfileViewTestCase(TestCase):
         """Test updating an existing profile."""
         self.client.login(email="user1@example.com", password="password123")
         response = self.client.get(
-            reverse("users:profile_update", kwargs={"user_id": self.user.id,
-                "pk": self.profile.id}),
+            reverse(
+                "users:profile_update",
+                kwargs={"user_id": self.user.id,"pk": self.profile.id}
+            ),
             {"profile_name": "Updated Profile"},
         )
         # self.assertEqual(response.status_code, 302)
@@ -464,8 +472,10 @@ class ProfileViewTestCase(TestCase):
         """Test deleting a profile."""
         self.client.login(email="user1@example.com", password="password123")
         response = self.client.get(
-            reverse("users:profile_delete", kwargs={"user_id": self.user.id,
-                "pk": self.profile.id}),
+            reverse(
+                "users:profile_delete",
+                kwargs={"user_id": self.user.id,"pk": self.profile.id}
+            ),
             {"profile_name": "Delete Profile"},
         )
         # self.assertEqual(response.status_code, 302)

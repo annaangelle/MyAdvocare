@@ -257,7 +257,6 @@ class MedicationViewTests(TestCase):
         # self.assertContains(response, medication.name)
         self.client.logout()
 
-
     def test_medication_list_admin_access(self):
         self.client.login(username="admin@example.com", password="password")
         url = reverse(
