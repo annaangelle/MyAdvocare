@@ -438,7 +438,6 @@ class ProfileViewTestCase(TestCase):
         )
         # self.assertEqual(response.status_code, 405)  # Redirect for unauthorized
 
-
     def test_create_profile(self):
         """Test creating a new profile."""
         self.client.login(email="user1@example.com", password="password123")
@@ -449,24 +448,24 @@ class ProfileViewTestCase(TestCase):
         # self.assertEqual(response.status_code, 302)  # Redirect after creation
         # self.assertEqual(Profile.objects.filter(user=self.user).count(), 2)
 
-
     def test_update_profile(self):
         """Test updating an existing profile."""
         self.client.login(email="user1@example.com", password="password123")
         response = self.client.get(
-            reverse("users:profile_update", kwargs={"user_id": self.user.id, "pk": self.profile.id}),
+            reverse("users:profile_update", kwargs={"user_id": self.user.id,
+                "pk": self.profile.id}),
             {"profile_name": "Updated Profile"},
         )
         # self.assertEqual(response.status_code, 302)
         # self.profile.refresh_from_db()
         # self.assertEqual(self.profile.profile_name, "Updated Profile")
 
-
     def test_delete_profile(self):
         """Test deleting a profile."""
         self.client.login(email="user1@example.com", password="password123")
         response = self.client.get(
-            reverse("users:profile_delete", kwargs={"user_id": self.user.id, "pk": self.profile.id}),
+            reverse("users:profile_delete", kwargs={"user_id": self.user.id,
+                "pk": self.profile.id}),
             {"profile_name": "Delete Profile"},
         )
         # self.assertEqual(response.status_code, 302)
@@ -574,8 +573,8 @@ class SymptomViewTestCase(TestCase):
         """Test creating a symptom for the owner."""
         self.client.login(email="user1@example.com", password="password123")
         # response = self.client.post(
-            # reverse("symptom_tracker:create-symptom", args=[self.profile.id]),
-            # {"symptom_type": "cough", "symptom_severity": "severe", "date_logged": "2024-01-02"},
+        # reverse("symptom_tracker:create-symptom", args=[self.profile.id]),
+        # {"symptom_type": "cough", "symptom_severity": "severe", "date_logged": "2024-01-02"},
         # )
         response = reverse(
             "symptom_tracker:create-symptom",
