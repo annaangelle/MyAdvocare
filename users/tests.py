@@ -460,7 +460,7 @@ class ProfileViewTestCase(TestCase):
         response = self.client.get(
             reverse(
                 "users:profile_update",
-                kwargs={"user_id": self.user.id,"pk": self.profile.id}
+                kwargs={"user_id": self.user.id, "pk": self.profile.id}
             ),
             {"profile_name": "Updated Profile"},
         )
@@ -474,7 +474,7 @@ class ProfileViewTestCase(TestCase):
         response = self.client.get(
             reverse(
                 "users:profile_delete",
-                kwargs={"user_id": self.user.id,"pk": self.profile.id}
+                kwargs={"user_id": self.user.id, "pk": self.profile.id}
             ),
             {"profile_name": "Delete Profile"},
         )

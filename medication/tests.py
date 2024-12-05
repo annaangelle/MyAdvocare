@@ -93,7 +93,7 @@ class MedicationViewTests(TestCase):
 
     def test_create_medication(self):
         # self.user = CustomUser.objects.create_user(
-            # email="testuser@example.com", password="password"
+        # email="testuser@example.com", password="password"
         # )
         self.profile = Profile.objects.create(user=self.user)
         self.medication = Medication.objects.create(
@@ -179,10 +179,10 @@ class MedicationViewTests(TestCase):
         response = self.client.get(url)
 # Assertions
 # self.assertEqual(response.status_code, 200)
-        # self.assertQuerySetEqual(response.context["medication"],
-            # Medication.objects.filter(profile=self.profile),
-            # ordered=False,
-        # )
+# self.assertQuerySetEqual(response.context["medication"],
+# Medication.objects.filter(profile=self.profile),
+# ordered=False,
+# )
 
     def test_medication_list_many(self):
         Medication.objects.create(
