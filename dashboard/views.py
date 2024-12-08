@@ -50,6 +50,7 @@ def medication_tracker(request, user_id, profile_id):
         {
             "medications": medications,
             "profile_id": profile_id,
+            "user_id": user_id,
         },
     )
 

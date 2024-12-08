@@ -2,8 +2,11 @@
 {% block content %}
     <h2>{{ profile.profile_name }}</h2>
     <p>Owner: {{ profile.user.email }}</p>
+    <div class="my-3">
+        <a href="{% url 'dashboard:dashboard' user_id=profile.user.id profile_id=profile.id %}"
+           class="btn btn-primary">View Dashboard</a>
+    </div>
     <a href="{% url 'users:profile_update' user_id=user.id pk=profile.id %}">Edit</a>
     <a href="{% url 'users:profile_delete' user_id=user.id pk=profile.id %}">Delete</a>
     <a href="{% url 'users:profile_list' user_id=profile.user.id %}">Back to Profile List</a>
-
 {% endblock content %}

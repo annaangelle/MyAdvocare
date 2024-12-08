@@ -1,7 +1,10 @@
 """Module for designating urls."""
+
 from django.urls import include, path  # noqa: D100
 
 from users import views
+
+from .views import CustomLoginView
 
 app_name = "users"
 
@@ -41,12 +44,11 @@ urlpatterns = [
     path("user/list/", views.UserListView.as_view(), name="user_list"),  # User list
     path("user/create/", views.UserCreateView.as_view(), name="user_create"),  # User creation
     path("user/<int:pk>/", views.UserDetailView.as_view(), name="user_detail"),  # User detail
-    path(
-        "user/<int:pk>/update/", views.UserUpdateView.as_view(), name="user_update"
-    ),
+    path("user/<int:pk>/update/", views.UserUpdateView.as_view(), name="user_update"),
     path(
         "user/<int:pk>/delete/", views.UserDeleteView.as_view(), name="user_delete"
     ),  # User deletion
+    path("login/", CustomLoginView.as_view(), name="login"),
 ]
 
 # urls for user

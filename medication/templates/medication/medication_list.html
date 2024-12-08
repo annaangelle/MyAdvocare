@@ -1,27 +1,37 @@
-<h1>Medication List</h1>
-<table>
-    <tr>
-        <th>Name</th>
-        <th>Dosage</th>
-        <th>Date Taken</th>
-        <th>Time Taken</th>
-    </tr>
-    {% for medication in object_list %}
+{% extends "base_generic.html" %}
+{% block content %}
+    <h1>Medication List</h1>
+    <table>
         <tr>
-            <td>{{ medication.name }}</td>
-            <td>{{ medication.dosage }}</td>
-            <td>{{ medication.date_taken }}</td>
-            <td>{{ medication.time_taken }}</td>
-            <td>
-                <a href="{% url 'medication:medication-detail' user_id=user_id profile_id=profile_id pk=medication.pk %}">View</a>
-                <a href="{% url 'medication:medication-update' user_id=user_id profile_id=profile_id pk=medication.pk %}">Edit</a>
-                <a href="{% url 'medication:medication-delete' user_id=user_id profile_id=profile_id pk=medication.pk %}">Delete</a>
-            </td>
+            <th>Name</th>
+            <th>Dosage</th>
+            <th>Date Taken</th>
+            <th>Time Taken</th>
         </tr>
-    {% empty %}
-        <tr>
-            <td colspan="4">No medications yet</td>
-        </tr>
-    {% endfor %}
-</table>
-<a href="{% url 'medication:medication-create' user_id=user_id profile_id=profile_id %}">Add Medication</a>
+        {% for medication in medications %}
+            <tr>
+                <td>{{ medication.name }}</td>
+                <td>{{ medication.dosage }}</td>
+                <td>{{ medication.date_taken }}</td>
+                <td>{{ medication.time_taken }}</td>
+                <td>
+                    <a href="{% url 'medication:medication-detail' user_id=user_id profile_id=profile_id pk=medication.pk %}">View</a>
+                    <a href="{% url 'medication:medication-update' user_id=user_id profile_id=profile_id pk=medication.pk %}">Edit</a>
+                    <a href="{% url 'medication:medication-delete' user_id=user_id profile_id=profile_id pk=medication.pk %}">Delete</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="4">No medications yet</td>
+            </tr>
+        {% endfor %}
+    </table>
+    <div class="actions">
+        <p>
+            <a href="{% url 'medication:medication-create' user_id=user_id profile_id=profile_id %}">Add Medication</a>
+        </p>
+        <p>
+            <a href="{% url 'dashboard:dashboard' user_id=user_id profile_id=profile_id %}">Return to Dashboard</a>
+        </p>
+    </div>
+{% endblock content %}
