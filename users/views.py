@@ -1,8 +1,10 @@
 """Module for importing message bubbles."""
+
 from django.contrib import messages  # noqa: D100
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.contrib.auth.views import LoginView
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
@@ -227,10 +229,14 @@ class ProfileUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
         return super().handle_no_permission()
 
     def get_success_url(self):
-        """Go to update profile page."""
+        """Redirect to the profile list page after updating profile."""
+        return reverse("users:profile_list", kwargs={"user_id": self.request.user.id})
+
+    """def get_success_url(self):
+        Go to update profile page.
         return reverse(
             "users:profile_update", kwargs={"user_id": self.request.user.id, "pk": self.object.id}
-        )
+        )"""
 
 
 class ProfileDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
@@ -258,4 +264,10 @@ class ProfileDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     # Specify success_url to redirect to the profile list after deletion
     def get_success_url(self):
         """Go to user profile list."""
+        return reverse_lazy("users:profile_list", kwargs={"user_id": self.request.user.id})
+
+
+class CustomLoginView(LoginView):
+    def get_success_url(self):
+        # Redirect to the user's profile list after successful login
         return reverse_lazy("users:profile_list", kwargs={"user_id": self.request.user.id})

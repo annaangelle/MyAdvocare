@@ -23,7 +23,7 @@ class UserProfileOwnershipMixin(UserPassesTestMixin):
 
 
 # Create your views here.
-class CreateSymptomView(LoginRequiredMixin, UserProfileOwnershipMixin, CreateView):
+"""class CreateSymptomView(LoginRequiredMixin, UserProfileOwnershipMixin, CreateView):
     model = Symptom
     fields = ["profile", "symptom_type", "symptom_severity", "notes"]
     # success_url = reverse_lazy("symptom_tracker:symptom-list")
@@ -37,6 +37,34 @@ class CreateSymptomView(LoginRequiredMixin, UserProfileOwnershipMixin, CreateVie
 
     def get_success_url(self):
         # Pass both user_id and profile_id to the success URL
+        return reverse(
+            "symptom_tracker:symptom-list",
+            kwargs={"user_id": self.kwargs["user_id"], "profile_id": self.kwargs["profile_id"]},
+        ) """
+
+
+class CreateSymptomView(LoginRequiredMixin, UserProfileOwnershipMixin, CreateView):
+    model = Symptom
+    fields = ["symptom_type", "symptom_severity", "notes"]  # Removed 'profile' from here
+    template_name = "symptom_form.html"
+
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        # No need to limit profile choices because we're removing the profile field
+        return form
+
+    def form_valid(self, form):
+        # Fetch the profile based on profile_id passed in the URL
+        profile = get_object_or_404(Profile, id=self.kwargs["profile_id"], user=self.request.user)
+
+        # Assign the profile to the symptom being created
+        form.instance.profile = profile
+
+        # Now save the symptom linked to that profile
+        return super().form_valid(form)
+
+    def get_success_url(self):
+        # After the symptom is saved, redirect to the symptom list for the same profile
         return reverse(
             "symptom_tracker:symptom-list",
             kwargs={"user_id": self.kwargs["user_id"], "profile_id": self.kwargs["profile_id"]},

@@ -1,4 +1,5 @@
-{% block body %}
+{% extends "base_generic.html" %}
+{% block content %}
     <h1>Confirm Deletion</h1>
     <p>Are you sure you want to delete "{{ symptom.symptom_type }}"?</p>
     <form method="post">
@@ -6,4 +7,4 @@
         <button type="submit">Confirm</button>
     </form>
     <a href="{% url 'symptom_tracker:symptom-list' user_id=symptom.profile.user.id profile_id=symptom.profile.id %}">Cancel</a>
-{% endblock body %}
+{% endblock content %}
