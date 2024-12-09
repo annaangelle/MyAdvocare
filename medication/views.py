@@ -51,6 +51,7 @@ class MedicationListView(UserProfileOwnershipMixin, LoginRequiredMixin, ListView
         context = super().get_context_data(**kwargs)
         context["profile_id"] = self.kwargs.get("profile_id")
         context["user_id"] = self.request.user.id  # Pass user_id to the template context
+        context["medications"] = self.get_queryset()
         return context
 
 

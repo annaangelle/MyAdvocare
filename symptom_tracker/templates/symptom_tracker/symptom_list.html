@@ -14,5 +14,12 @@
     {% else %}
         <p>No symptoms recorded.</p>
     {% endif %}
-    <a href="{% url 'symptom_tracker:create-symptom' user_id=user_id profile_id=profile_id %}">Add New Symptom</a>
+    <div class="actions">
+        <p>
+            <a href="{% url 'symptom_tracker:create-symptom' user_id=user_id profile_id=profile_id %}">Add New Symptom</a>
+        </p>
+        <p>
+            <a href="{% url 'dashboard:dashboard' user_id=user_id profile_id=profile_id %}">Return to Dashboard</a>
+        </p>
+    </div>
 {% endblock content %}

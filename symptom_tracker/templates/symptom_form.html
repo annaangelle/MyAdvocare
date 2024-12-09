@@ -1,4 +1,5 @@
-{% block body %}
+{% extends "base_generic.html" %}
+{% block content %}
     <h1>
         {% if form.instance.pk %}
             Update Symptom
@@ -11,4 +12,4 @@
         {{ form.as_p }}
         <button type="submit">Submit</button>
     </form>
-{% endblock body %}
+{% endblock content %}

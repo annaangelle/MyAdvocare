@@ -1,9 +1,10 @@
-from django.db import models
-from users.models import Profile
 from django.contrib.auth import get_user_model
-from user_profile.models import UserProfile
+from django.db import models
+
+# from user_profile.models import UserProfile
 from django.urls import reverse
 
+from users.models import Profile
 
 User = get_user_model()
 

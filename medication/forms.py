@@ -1,7 +1,9 @@
 # medication/forms.py
 from django import forms
-from .models import Medication
+
 from users.models import Profile  # Import your Profile model
+
+from .models import Medication
 
 
 class MedicationForm(forms.ModelForm):
