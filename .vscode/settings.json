@@ -119,6 +119,9 @@
         "--line-length=100",
     ],
     "cSpell.words": [
-        "signinview"
+        "Asbfsa",
+        "endfor",
+        "genai",
+        "generativeai"
     ]
 }

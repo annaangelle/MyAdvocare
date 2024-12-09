@@ -1,6 +1,5 @@
-"""Module for designating urls."""
-
-from django.urls import include, path  # noqa: D100
+"""Import include and path."""
+from django.urls import include, path
 
 from users import views
 

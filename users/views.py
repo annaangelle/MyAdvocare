@@ -1,5 +1,8 @@
-"""Module for importing message bubbles."""
+"""Import timedelta."""
 
+from datetime import timedelta
+
+import google.generativeai as genai
 from django.contrib import messages  # noqa: D100
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
@@ -8,15 +11,17 @@ from django.contrib.auth.views import LoginView
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
+from django.utils import timezone
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
+from medication.models import Medication
 from users.forms import CustomUserChangeForm, CustomUserCreationForm, ProfileForm
 from users.models import CustomUser, Profile
 
 User = get_user_model()  # Custom user model
+genai.configure(api_key="AIzaSyCCVr1HDorTJo6-vmKHAsbfsa90YxyLRV0")
 
 
-# User Views (previously in user/views.py)
 class UserListView(ListView):  # noqa: D101
     """List of Users."""
 
@@ -206,7 +211,63 @@ class ProfileDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
     def get_context_data(self, **kwargs):
         """Get context data."""
         context = super().get_context_data(**kwargs)
-        context["user_id"] = self.object.user.id
+        profile = self.object
+
+        # Fetch symptoms for the last 7 and 30 days
+        symptoms_last_7_days = profile.symptoms.filter(
+            date_logged__gte=timezone.now() - timedelta(days=7)
+        )
+        symptoms_last_30_days = profile.symptoms.filter(
+            date_logged__gte=timezone.now() - timedelta(days=30)
+        )
+
+        # Fetch medications for the profile
+        medications = Medication.objects.filter(profile=profile)
+
+        # Format text for AI summarization
+        symptoms_7_days_text = "\n".join(
+            f"- {symptom.symptom_type} (Date: {symptom.date_logged})"
+            for symptom in symptoms_last_7_days
+        )
+        symptoms_30_days_text = "\n".join(
+            f"- {symptom.symptom_type} (Date: {symptom.date_logged})"
+            for symptom in symptoms_last_30_days
+        )
+        medications_text = "\n".join(
+            f"- {medication.name} (Dosage: {medication.dosage})" for medication in medications
+        )
+
+        # Combine all the data into one prompt for AI summarization
+        prompt = (
+            f"In 2nd person point of view, summarize this data for {profile.profile_name}:\n\n"
+            f"Symptoms in the last 7 days:\n{symptoms_7_days_text}\n\n"
+            f"Symptoms in the last 7 days:\n{symptoms_7_days_text}\n\n"
+            f"Symptoms in the last 30 days:\n{symptoms_30_days_text}\n\n"
+            f"Current medications:\n{medications_text}"
+        )
+
+        # Use Google Gemini AI for summary
+        ai_summary = None
+        try:
+            model = genai.GenerativeModel("gemini-1.5-flash-latest")
+            response = model.generate_content(
+                prompt,
+                generation_config=genai.GenerationConfig(response_mime_type="text/plain"),
+            )
+            if hasattr(response, "_result"):
+                ai_summary = response._result if response._result else "No summary provided."  # pylint: disable=protected-access
+            elif hasattr(response, "result"):
+                ai_summary = response.result if response.result else "No summary provided."
+            else:
+                ai_summary = "No summary provided."
+
+        except Exception as error:  # pylint: disable=broad-exception-caught
+            ai_summary = f"Error fetching AI summary: {str(error)}"
+
+        # Add fetched data to the context
+        context["symptoms_last_7_days"] = symptoms_last_7_days
+        context["symptoms_last_30_days"] = symptoms_last_30_days
+        context["ai_summary"] = ai_summary
         return context
 
 
