@@ -1,7 +1,8 @@
 {% extends "base_generic.html" %}
 
 {% block content %}
-  <h1>Profile Details: {{ profile.profile_name }}</h1>
+  <h1>{{ profile.profile_name }}</h1>
+  <p>Owner: {{ profile.user.email }}</p>
 
   <!-- Profile summary bubble -->
   <div class="profile-summary-container">
@@ -82,4 +83,15 @@
       text-decoration: underline;
     }
   </style>
+
+  <div class="text-center my-3">
+    <a href="{% url 'dashboard:dashboard' user_id=profile.user.id profile_id=profile.id %}"
+       class="btn btn-primary mb-2">View Dashboard</a>
+    <div>
+        <a href="{% url 'users:profile_update' user_id=user.id pk=profile.id %}" class="mx-2">Edit</a>
+        <a href="{% url 'users:profile_delete' user_id=user.id pk=profile.id %}" class="mx-2">Delete</a>
+        <a href="{% url 'users:profile_list' user_id=profile.user.id %}" class="mx-2">Back to Profile List</a>
+    </div>
+</div>
+
 {% endblock content %}
