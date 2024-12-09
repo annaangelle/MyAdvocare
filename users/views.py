@@ -1,11 +1,8 @@
 """Import timedelta."""
+
 from datetime import timedelta
 
 import google.generativeai as genai
-
-from medication.models import Medication
-
-"""Module for importing message bubbles."""
 from django.contrib import messages  # noqa: D100
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
@@ -16,6 +13,7 @@ from django.urls import reverse, reverse_lazy
 from django.utils import timezone
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
+from medication.models import Medication
 from users.forms import CustomUserChangeForm, CustomUserCreationForm, ProfileForm
 from users.models import CustomUser, Profile
 
@@ -235,13 +233,13 @@ class ProfileDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
             for symptom in symptoms_last_30_days
         )
         medications_text = "\n".join(
-            f"- {medication.name} (Dosage: {medication.dosage})"
-            for medication in medications
+            f"- {medication.name} (Dosage: {medication.dosage})" for medication in medications
         )
 
         # Combine all the data into one prompt for AI summarization
         prompt = (
-            f"In 2nd person point of view, summarize the following data for {profile.profile_name}:\n\n"
+            f"In 2nd person point of view, summarize this data for {profile.profile_name}:\n\n"
+            f"Symptoms in the last 7 days:\n{symptoms_7_days_text}\n\n"
             f"Symptoms in the last 7 days:\n{symptoms_7_days_text}\n\n"
             f"Symptoms in the last 30 days:\n{symptoms_30_days_text}\n\n"
             f"Current medications:\n{medications_text}"
@@ -256,14 +254,14 @@ class ProfileDetailView(LoginRequiredMixin, UserPassesTestMixin, DetailView):
                 generation_config=genai.GenerationConfig(response_mime_type="text/plain"),
             )
             if hasattr(response, "_result"):
-                ai_summary = response._result if response._result else "No summary provided."
+                ai_summary = response._result if response._result else "No summary provided."  # pylint: disable=protected-access
             elif hasattr(response, "result"):
                 ai_summary = response.result if response.result else "No summary provided."
             else:
                 ai_summary = "No summary provided."
 
-        except Exception as e:
-            ai_summary = f"Error fetching AI summary: {str(e)}"
+        except Exception as error:  # pylint: disable=broad-exception-caught
+            ai_summary = f"Error fetching AI summary: {str(error)}"
 
         # Add fetched data to the context
         context["symptoms_last_7_days"] = symptoms_last_7_days
